@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Configure unique voice notifications for each of your terminal projects. Free, open-source tool for Claude Code, Codex, and other AI coding agents.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<title>Terminal Voice — Per-Project Voice Notifications</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    padding: 48px; max-width: 960px; margin: 0 auto;
+  }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  .sub { color: #7d8590; margin-bottom: 36px; font-size: 14px; line-height: 1.6; }
+  h2 { color: #7d8590; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+
+  /* Project Cards */
+  .projects { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+  .card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .card-header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .card-title { font-size: 18px; font-weight: 600; }
+  .remove-btn {
+    background: none; border: none; color: #f85149; cursor: pointer;
+    font-size: 18px; padding: 4px 8px; border-radius: 4px;
+  }
+  .remove-btn:hover { background: rgba(248,81,73,0.1); }
+
+  /* Form Controls */
+  .field.wide { grid-column: 1 / -1; }
+  label { display: block; color: #7d8590; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
+  input[type="text"], select {
+    width: 100%; background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
+    padding: 8px 12px; color: #e6edf3; font-family: inherit; font-size: 14px;
+  }
+  input[type="text"]:focus, select:focus { outline: none; border-color: #58a6ff; }
+  select { cursor: pointer; }
+
+  /* Sliders */
+  .slider-row { display: flex; align-items: center; gap: 12px; }
+  .slider-row input[type="range"] {
+    flex: 1; -webkit-appearance: none; height: 6px;
+    background: #30363d; border-radius: 3px; outline: none;
+  }
+  .slider-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px;
+    border-radius: 50%; background: #58a6ff; cursor: pointer;
+  }
+  .slider-val { color: #7d8590; font-size: 13px; min-width: 50px; text-align: right; }
+
+  /* Buttons */
+  .preview-btn {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: #21262d; border: 1px solid #30363d; border-radius: 8px;
+    padding: 10px 20px; color: #e6edf3; font-family: inherit; font-size: 14px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .preview-btn:hover { background: #30363d; border-color: #58a6ff; }
+  .preview-btn.playing { border-color: #3fb950; background: #0d1117; }
+
+  .actions { display: flex; gap: 12px; margin-bottom: 48px; }
+  .add-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: transparent; border: 2px dashed #30363d; border-radius: 12px;
+    padding: 18px; color: #7d8590; font-family: inherit; font-size: 15px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .add-btn:hover { border-color: #58a6ff; color: #58a6ff; }
+  .test-btn {
+    background: #21262d; border: 1px solid #30363d; border-radius: 12px;
+    padding: 12px 24px; color: #e6edf3; font-family: inherit; font-size: 14px;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .test-btn:hover { background: #30363d; border-color: #58a6ff; }
+  .test-btn.playing { border-color: #3fb950; }
+
+  /* Voice Gallery */
+  .gallery { margin-bottom: 48px; }
+  .gallery-group { margin-bottom: 24px; }
+  .gallery-group h3 { color: #e6edf3; font-size: 14px; margin-bottom: 12px; font-weight: 500; }
+  .voice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .voice-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+    padding: 10px 14px; cursor: pointer; transition: all 0.15s;
+  }
+  .voice-chip:hover { border-color: #58a6ff; background: #1c2128; }
+  .voice-chip.playing { border-color: #3fb950; }
+  .voice-chip.in-use { border-color: #d29922; }
+  .play-icon { color: #58a6ff; flex-shrink: 0; font-size: 12px; }
+  .vname { font-size: 14px; font-weight: 500; }
+  .vdesc { font-size: 11px; color: #7d8590; }
+  .voice-chip.in-use .vdesc::after { content: ' \2713'; color: #d29922; }
+
+  /* Install Section */
+  .setup { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .setup h2 { margin-bottom: 12px; }
+  .setup > p { color: #7d8590; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .script-box {
+    background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
+    padding: 16px; font-size: 12px; font-family: 'SF Mono', Menlo, monospace;
+    white-space: pre; overflow-x: auto; color: #7ee787;
+    margin-bottom: 16px; max-height: 320px; overflow-y: auto; line-height: 1.5;
+  }
+  .setup-actions { display: flex; gap: 12px; align-items: center; }
+  .install-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #238636; border: 1px solid #2ea043; border-radius: 8px;
+    padding: 12px 24px; color: #fff; font-family: inherit; font-size: 14px;
+    font-weight: 600; cursor: pointer; transition: background 0.15s;
+  }
+  .install-btn:hover { background: #2ea043; }
+  .install-btn.copied { background: #1a7f37; }
+  .reset-btn {
+    background: none; border: 1px solid #30363d; border-radius: 6px;
+    padding: 8px 16px; color: #7d8590; font-family: inherit; font-size: 13px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { border-color: #f85149; color: #f85149; }
+
+  .note { color: #484f58; font-size: 11px; margin-top: 36px; text-align: center; line-height: 1.6; }
+
+  @media (max-width: 600px) {
+    body { padding: 24px; }
+    .card { grid-template-columns: 1fr; }
+    .field.wide { grid-column: 1; }
+    .voice-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎙️ Project Voices</h1>
+<p class="sub">
+  Give each project a unique voice identity. When Claude finishes a task, it speaks the project name
+  in the assigned voice. Open in <strong>Safari</strong> for the best voice preview.
+</p>
+
+<div class="projects" id="projects"></div>
+
+<div class="actions">
+  <button class="add-btn" onclick="addProject()">+ Add Project</button>
+  <button class="test-btn" id="testBtn" onclick="testAll()">🔊 Test All</button>
+</div>
+
+<div class="gallery">
+  <h2>Voice Gallery — Click to Audition</h2>
+  <div class="gallery-group">
+    <h3>Female Voices</h3>
+    <div class="voice-grid" id="fVoices"></div>
+  </div>
+  <div class="gallery-group">
+    <h3>Male Voices</h3>
+    <div class="voice-grid" id="mVoices"></div>
+  </div>
+  <div class="gallery-group">
+    <h3>Novelty Voices</h3>
+    <div class="voice-grid" id="nVoices"></div>
+  </div>
+</div>
+
+<div class="setup">
+  <h2>Install</h2>
+  <p>Copy this script and run it in your terminal. It pre-generates voice clips and writes your notification hook.</p>
+  <div class="script-box" id="scriptBox"></div>
+  <div class="setup-actions">
+    <button class="install-btn" id="copyBtn" onclick="copyScript()">📋 Copy Setup Script</button>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset to Defaults</button>
+  </div>
+</div>
+
+<p class="note">
+  macOS text-to-speech · Browser preview via Web Speech API ·
+  Download more voices in System Settings → Accessibility → Spoken Content
+</p>
+
+<script>
+var voiceDb = {
+  female: [
+    { id: 'Allison', accent: 'American', desc: 'Warm, natural' },
+    { id: 'Ava', accent: 'American', desc: 'Clear, modern' },
+    { id: 'Fiona', accent: 'Scottish', desc: 'Soft, lilting' },
+    { id: 'Karen', accent: 'Australian', desc: 'Bright, friendly' },
+    { id: 'Kate', accent: 'British', desc: 'Refined, crisp' },
+    { id: 'Moira', accent: 'Irish', desc: 'Warm, melodic' },
+    { id: 'Samantha', accent: 'American', desc: 'Standard, clear' },
+    { id: 'Tessa', accent: 'South African', desc: 'Distinctive' },
+    { id: 'Veena', accent: 'Indian', desc: 'Gentle, precise' }
+  ],
+  male: [
+    { id: 'Alex', accent: 'American', desc: 'Deep, resonant' },
+    { id: 'Daniel', accent: 'British', desc: 'Warm, authoritative' },
+    { id: 'Fred', accent: 'American', desc: 'Classic, robotic' },
+    { id: 'Rishi', accent: 'Indian', desc: 'Clear, measured' },
+    { id: 'Tom', accent: 'American', desc: 'Casual, friendly' }
+  ],
+  novelty: [
+    { id: 'Whisper', accent: '', desc: 'Soft whisper' },
+    { id: 'Bells', accent: '', desc: 'Musical bells' },
+    { id: 'Cellos', accent: '', desc: 'Cello-like tones' },
+    { id: 'Boing', accent: '', desc: 'Bouncy, playful' },
+    { id: 'Bubbles', accent: '', desc: 'Underwater fun' },
+    { id: 'Zarvox', accent: '', desc: 'Robotic alien' }
+  ]
+};
+
+var defaultProjects = [
+  { dir: 'chordcolor', label: 'Chord Color', word: 'Chord', voice: 'Daniel', volume: 50, rate: 50 },
+  { dir: 'noisemap', label: 'Noise Map', word: 'Noise', voice: 'Karen', volume: 50, rate: 50 },
+  { dir: 'lifelore', label: 'Life Lore', word: 'Life', voice: 'Moira', volume: 50, rate: 50 },
+  { dir: 'notes', label: 'Notes', word: 'Notes', voice: 'Tom', volume: 50, rate: 50 },
+  { dir: '*', label: 'Default', word: 'Done', voice: 'Samantha', volume: 50, rate: 50 }
+];
+
+// ─── State ──────────────────────────────────────────
+
+var projects;
+try {
+  var saved = localStorage.getItem('projectVoices');
+  projects = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultProjects));
+} catch(e) {
+  projects = JSON.parse(JSON.stringify(defaultProjects));
+}
+
+var bVoices = [];
+
+function save() {
+  localStorage.setItem('projectVoices', JSON.stringify(projects));
+  renderScript();
+}
+
+// ─── Web Speech API ─────────────────────────────────
+
+function loadVoices() { bVoices = speechSynthesis.getVoices(); }
+if (typeof speechSynthesis !== 'undefined') {
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+
+function findVoice(name) {
+  if (!bVoices.length) loadVoices();
+  return bVoices.find(function(v) { return v.name === name; }) ||
+         bVoices.find(function(v) { return v.name.startsWith(name); }) ||
+         bVoices.find(function(v) { return v.name.toLowerCase().indexOf(name.toLowerCase()) >= 0; });
+}
+
+function speak(text, voiceName, vol, rate) {
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  var v = findVoice(voiceName);
+  if (v) u.voice = v;
+  u.volume = vol / 100;
+  u.rate = 0.5 + (rate / 100) * 1.5;
+  speechSynthesis.speak(u);
+  return u;
+}
+
+// ─── Helpers ────────────────────────────────────────
+
+function rateLabel(v) {
+  if (v < 15) return 'Very Slow';
+  if (v < 35) return 'Slow';
+  if (v < 65) return 'Normal';
+  if (v < 85) return 'Fast';
+  return 'Very Fast';
+}
+
+var cardColors = ['#ff7b72','#79c0ff','#7ee787','#d2a8ff','#ffa657','#ff9bce','#a5d6ff','#f0883e'];
+
+function voiceOptions(selected) {
+  var html = '';
+  var groups = [['female','Female'],['male','Male'],['novelty','Novelty']];
+  for (var g = 0; g < groups.length; g++) {
+    var key = groups[g][0], lbl = groups[g][1];
+    html += '<optgroup label="' + lbl + '">';
+    var list = voiceDb[key];
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i];
+      var desc = v.accent ? v.accent + ', ' + v.desc : v.desc;
+      var sel = v.id === selected ? ' selected' : '';
+      html += '<option value="' + v.id + '"' + sel + '>' + v.id + ' \u2014 ' + desc + '</option>';
+    }
+    html += '</optgroup>';
+  }
+  return html;
+}
+
+// ─── Project Cards ──────────────────────────────────
+
+function renderProjects() {
+  var c = document.getElementById('projects');
+  c.innerHTML = '';
+  for (var i = 0; i < projects.length; i++) {
+    var p = projects[i];
+    var isDef = p.dir === '*';
+    var color = cardColors[i % cardColors.length];
+    var d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML =
+      '<div class="card-header">' +
+        '<div class="card-title" style="color:' + color + '">' + esc(p.label) + '</div>' +
+        (isDef ? '' : '<button class="remove-btn" onclick="rmProject(' + i + ')" title="Remove">\u2715</button>') +
+      '</div>' +
+      '<div class="field">' +
+        '<label>Directory</label>' +
+        '<input type="text" value="' + esc(p.dir) + '" ' + (isDef ? 'disabled style="opacity:0.5"' : '') +
+        ' onchange="upd(' + i + ',\'dir\',this.value)">' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>Spoken Word</label>' +
+        '<input type="text" value="' + esc(p.word) + '" onchange="upd(' + i + ',\'word\',this.value)">' +
+      '</div>' +
+      '<div class="field wide">' +
+        '<label>Voice</label>' +
+        '<select onchange="upd(' + i + ',\'voice\',this.value)">' + voiceOptions(p.voice) + '</select>' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>Volume</label>' +
+        '<div class="slider-row">' +
+          '<input type="range" min="0" max="100" value="' + p.volume + '" oninput="updSlider(' + i + ',\'volume\',this.value)">' +
+          '<span class="slider-val" id="sv' + i + '">' + p.volume + '%</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>Speed</label>' +
+        '<div class="slider-row">' +
+          '<input type="range" min="0" max="100" value="' + p.rate + '" oninput="updSlider(' + i + ',\'rate\',this.value)">' +
+          '<span class="slider-val" id="sr' + i + '">' + rateLabel(p.rate) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<button class="preview-btn" id="pb' + i + '" onclick="preview(' + i + ')">\u25B6 Preview</button>';
+    c.appendChild(d);
+  }
+  renderScript();
+  renderGallery();
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+function upd(i, k, v) {
+  projects[i][k] = v;
+  if (k === 'dir' && v !== '*') {
+    projects[i].label = v.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, function(s) { return s.toUpperCase(); });
+    projects[i].word = projects[i].label.split(' ')[0];
+  }
+  save();
+  renderProjects();
+}
+
+function updSlider(i, k, v) {
+  projects[i][k] = parseInt(v);
+  if (k === 'volume') document.getElementById('sv' + i).textContent = v + '%';
+  else document.getElementById('sr' + i).textContent = rateLabel(parseInt(v));
+  save();
+}
+
+function preview(i) {
+  var p = projects[i];
+  var btn = document.getElementById('pb' + i);
+  btn.classList.add('playing');
+  btn.textContent = '\uD83D\uDD0A ' + p.word;
+  var u = speak(p.word, p.voice, p.volume, p.rate);
+  var done = function() { btn.classList.remove('playing'); btn.textContent = '\u25B6 Preview'; };
+  u.onend = done;
+  setTimeout(done, 3000);
+}
+
+function rmProject(i) {
+  projects.splice(i, 1);
+  save();
+  renderProjects();
+}
+
+function addProject() {
+  var idx = -1;
+  for (var i = 0; i < projects.length; i++) { if (projects[i].dir === '*') { idx = i; break; } }
+  var np = { dir: 'newproject', label: 'New Project', word: 'New', voice: 'Samantha', volume: 50, rate: 50 };
+  if (idx >= 0) projects.splice(idx, 0, np);
+  else projects.push(np);
+  save();
+  renderProjects();
+}
+
+function resetAll() {
+  if (confirm('Reset all projects to defaults?')) {
+    projects = JSON.parse(JSON.stringify(defaultProjects));
+    save();
+    renderProjects();
+  }
+}
+
+// ─── Test All ───────────────────────────────────────
+
+function testAll() {
+  var btn = document.getElementById('testBtn');
+  btn.classList.add('playing');
+  btn.textContent = '\uD83D\uDD0A Testing...';
+  var i = 0;
+  function next() {
+    if (i >= projects.length) {
+      btn.classList.remove('playing');
+      btn.textContent = '\uD83D\uDD0A Test All';
+      return;
+    }
+    var p = projects[i];
+    var u = speak(p.word, p.voice, p.volume, p.rate);
+    i++;
+    var moved = false;
+    var advance = function() { if (!moved) { moved = true; setTimeout(next, 400); } };
+    u.onend = advance;
+    setTimeout(advance, 2500);
+  }
+  next();
+}
+
+// ─── Voice Gallery ──────────────────────────────────
+
+function renderGallery() {
+  var usedVoices = {};
+  for (var i = 0; i < projects.length; i++) usedVoices[projects[i].voice] = true;
+
+  var sections = [['female','fVoices'],['male','mVoices'],['novelty','nVoices']];
+  for (var s = 0; s < sections.length; s++) {
+    var group = sections[s][0], elId = sections[s][1];
+    var el = document.getElementById(elId);
+    el.innerHTML = '';
+    var list = voiceDb[group];
+    for (var j = 0; j < list.length; j++) {
+      (function(v) {
+        var chip = document.createElement('div');
+        chip.className = 'voice-chip' + (usedVoices[v.id] ? ' in-use' : '');
+        chip.onclick = function() {
+          chip.classList.add('playing');
+          var u = speak('Hello', v.id, 70, 50);
+          var done = function() { chip.classList.remove('playing'); };
+          u.onend = done;
+          setTimeout(done, 3000);
+        };
+        var desc = v.accent ? v.accent + ' \u00B7 ' + v.desc : v.desc;
+        chip.innerHTML =
+          '<span class="play-icon">\u25B6</span>' +
+          '<div><div class="vname">' + v.id + '</div><div class="vdesc">' + desc + '</div></div>';
+        el.appendChild(chip);
+      })(list[j]);
+    }
+  }
+}
+
+// ─── Install Script ─────────────────────────────────
+
+function renderScript() {
+  function wpm(r) { return Math.round(90 + (r / 100) * 270); }
+  function vol(v) { return (v / 100).toFixed(2); }
+  function key(p) { return p.dir === '*' ? 'default' : p.dir; }
+
+  var s = '#!/usr/bin/env bash\n';
+  s += '# Project Voices setup — generated by chime-picker.html\n\n';
+  s += 'echo "🎙️ Setting up project voices..."\n';
+  s += 'mkdir -p ~/.claude/voices\n\n';
+  s += '# Generate voice clips\n';
+  for (var i = 0; i < projects.length; i++) {
+    var p = projects[i];
+    s += 'say -v ' + p.voice + ' -r ' + wpm(p.rate) + ' -o ~/.claude/voices/' + key(p) + '.aiff "' + p.word + '"\n';
+    s += 'echo "  \u2713 ' + p.label + ' (' + p.voice + ')"\n';
+  }
+  s += '\n# Write chime.sh\n';
+  s += "cat > ~/.claude/chime.sh << 'CHIMEOF'\n";
+  s += '#!/usr/bin/env bash\n';
+  s += 'dir=$(basename "$PWD")\n';
+  s += 'vd="$HOME/.claude/voices"\n';
+  s += 'pv() {\n';
+  s += '  if [ -f "$vd/${1}.aiff" ]; then afplay -v "$2" "$vd/${1}.aiff" &\n';
+  s += '  else say -v "$3" "$4" & fi\n';
+  s += '}\n';
+  s += 'case "$dir" in\n';
+  for (var j = 0; j < projects.length; j++) {
+    var q = projects[j];
+    var pat = q.dir === '*' ? '*' : q.dir;
+    s += '  ' + pat + ') pv ' + key(q) + ' ' + vol(q.volume) + ' ' + q.voice + ' "' + q.word + '" ;;\n';
+  }
+  s += 'esac\n';
+  s += 'CHIMEOF\n';
+  s += 'chmod +x ~/.claude/chime.sh\n\n';
+  s += 'echo ""\n';
+  s += 'echo "✅ Voice notifications installed!"\n';
+  s += 'echo "   Test: cd ~/chordcolor && bash ~/.claude/chime.sh"\n';
+
+  document.getElementById('scriptBox').textContent = s;
+}
+
+function copyScript() {
+  var s = document.getElementById('scriptBox').textContent;
+  var btn = document.getElementById('copyBtn');
+  function flash() {
+    btn.textContent = '\u2705 Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = '\uD83D\uDCCB Copy Setup Script'; btn.classList.remove('copied'); }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(s).then(flash).catch(function() {
+      fallbackCopy(s); flash();
+    });
+  } else {
+    fallbackCopy(s); flash();
+  }
+}
+
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+// ─── Init ───────────────────────────────────────────
+
+renderProjects();
+</script>
+</body>
+</html>
