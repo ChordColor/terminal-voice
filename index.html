@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Configure unique voice notifications for each of your terminal projects. Free, open-source tool for Claude Code, Codex, and other AI coding agents.">
+<meta name="description" content="Configure Terminal Voice — unique voice notifications, rich status line, and custom themes for your AI coding terminal. Free, open-source.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
-<title>Terminal Voice — Per-Project Voice Notifications</title>
+<title>Terminal Voice — Configurator</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -17,7 +17,7 @@
   .sub { color: #7d8590; margin-bottom: 36px; font-size: 14px; line-height: 1.6; }
   h2 { color: #7d8590; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
 
-  /* Project Cards */
+  /* ─── Project Cards ─────────────────────── */
   .projects { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
   .card {
     background: #161b22; border: 1px solid #30363d; border-radius: 12px;
@@ -33,7 +33,7 @@
   }
   .remove-btn:hover { background: rgba(248,81,73,0.1); }
 
-  /* Form Controls */
+  /* ─── Form Controls ─────────────────────── */
   .field.wide { grid-column: 1 / -1; }
   label { display: block; color: #7d8590; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
   input[type="text"], select {
@@ -43,7 +43,7 @@
   input[type="text"]:focus, select:focus { outline: none; border-color: #58a6ff; }
   select { cursor: pointer; }
 
-  /* Sliders */
+  /* ─── Sliders ───────────────────────────── */
   .slider-row { display: flex; align-items: center; gap: 12px; }
   .slider-row input[type="range"] {
     flex: 1; -webkit-appearance: none; height: 6px;
@@ -55,7 +55,7 @@
   }
   .slider-val { color: #7d8590; font-size: 13px; min-width: 50px; text-align: right; }
 
-  /* Buttons */
+  /* ─── Buttons ───────────────────────────── */
   .preview-btn {
     grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px;
     background: #21262d; border: 1px solid #30363d; border-radius: 8px;
@@ -81,7 +81,7 @@
   .test-btn:hover { background: #30363d; border-color: #58a6ff; }
   .test-btn.playing { border-color: #3fb950; }
 
-  /* Voice Gallery */
+  /* ─── Voice Gallery ─────────────────────── */
   .gallery { margin-bottom: 48px; }
   .gallery-group { margin-bottom: 24px; }
   .gallery-group h3 { color: #e6edf3; font-size: 14px; margin-bottom: 12px; font-weight: 500; }
@@ -99,17 +99,127 @@
   .vdesc { font-size: 11px; color: #7d8590; }
   .voice-chip.in-use .vdesc::after { content: ' \2713'; color: #d29922; }
 
-  /* Install Section */
+  /* ─── Terminal Preview ──────────────────── */
+  .terminal { background: #010409; border: 1px solid #30363d; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .term-chrome {
+    background: #161b22; padding: 10px 14px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid #30363d;
+  }
+  .term-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .term-dot.r { background: #ff5f57; }
+  .term-dot.y { background: #febc2e; }
+  .term-dot.g { background: #28c840; }
+  .term-title { color: #484f58; font-size: 12px; margin-left: 8px; }
+  .term-body {
+    padding: 16px; font-family: 'SF Mono', Menlo, 'Courier New', monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre; overflow-x: auto;
+  }
+  .term-dim { color: #484f58; }
+
+  /* ─── Config Panel ──────────────────────── */
+  .config-panel {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 24px; margin-bottom: 24px;
+  }
+  .config-panel h2 { margin-bottom: 16px; }
+
+  .settings-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-bottom: 20px;
+  }
+  .settings-grid .field-wide { grid-column: 1 / -1; }
+  .loc-row { display: flex; gap: 8px; }
+  .loc-row input { flex: 1; }
+  .detect-btn {
+    background: #21262d; border: 1px solid #30363d; border-radius: 6px;
+    padding: 8px 12px; color: #e6edf3; font-family: inherit; font-size: 12px;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  }
+  .detect-btn:hover { border-color: #58a6ff; }
+
+  /* ─── Theme Selector ────────────────────── */
+  .theme-options { display: flex; gap: 8px; margin-bottom: 20px; }
+  .theme-btn {
+    flex: 1; background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+    padding: 10px 16px; color: #7d8590; font-family: inherit; font-size: 13px;
+    cursor: pointer; transition: all 0.15s; text-align: center;
+  }
+  .theme-btn:hover { border-color: #58a6ff; color: #e6edf3; }
+  .theme-btn.selected { border-color: #58a6ff; color: #58a6ff; background: rgba(88,166,255,0.08); }
+
+  /* ─── Toggle Switches ───────────────────── */
+  .toggles-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .toggle-label { font-size: 13px; color: #e6edf3; }
+  .toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .toggle-slider {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: #30363d; border-radius: 11px; cursor: pointer; transition: background 0.2s;
+  }
+  .toggle-slider::after {
+    content: ''; position: absolute; width: 18px; height: 18px;
+    left: 2px; bottom: 2px; background: #e6edf3; border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .toggle input:checked + .toggle-slider { background: #238636; }
+  .toggle input:checked + .toggle-slider::after { transform: translateX(18px); }
+
+  /* ─── Unit Toggle ───────────────────────── */
+  .unit-toggle { display: flex; gap: 0; }
+  .unit-btn {
+    background: #0d1117; border: 1px solid #30363d; padding: 8px 16px;
+    color: #7d8590; font-family: inherit; font-size: 13px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .unit-btn:first-child { border-radius: 6px 0 0 6px; }
+  .unit-btn:last-child { border-radius: 0 6px 6px 0; border-left: none; }
+  .unit-btn.selected { background: #58a6ff; color: #fff; border-color: #58a6ff; }
+
+  /* ─── Quotes Editor ─────────────────────── */
+  .quotes-list { margin-bottom: 12px; }
+  .quote-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 12px; border-bottom: 1px solid #21262d;
+  }
+  .quote-item:last-child { border-bottom: none; }
+  .quote-text { font-size: 13px; color: #e6edf3; flex: 1; }
+  .quote-remove {
+    background: none; border: none; color: #484f58; cursor: pointer;
+    font-size: 14px; padding: 2px 6px; border-radius: 4px; transition: all 0.15s;
+  }
+  .quote-remove:hover { color: #f85149; background: rgba(248,81,73,0.1); }
+  .add-quote-row { display: flex; gap: 8px; }
+  .add-quote-row input { flex: 1; }
+  .add-quote-btn {
+    background: #21262d; border: 1px solid #30363d; border-radius: 6px;
+    padding: 8px 16px; color: #e6edf3; font-family: inherit; font-size: 13px;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  }
+  .add-quote-btn:hover { border-color: #58a6ff; }
+
+  /* ─── Install Section ───────────────────── */
   .setup { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
   .setup h2 { margin-bottom: 12px; }
   .setup > p { color: #7d8590; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .mode-picker { display: flex; gap: 8px; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+    padding: 10px; color: #7d8590; font-family: inherit; font-size: 12px;
+    cursor: pointer; text-align: center; transition: all 0.15s;
+  }
+  .mode-btn:hover { border-color: #58a6ff; color: #e6edf3; }
+  .mode-btn.selected { border-color: #238636; color: #3fb950; background: rgba(35,134,54,0.08); }
   .script-box {
     background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
     padding: 16px; font-size: 12px; font-family: 'SF Mono', Menlo, monospace;
     white-space: pre; overflow-x: auto; color: #7ee787;
     margin-bottom: 16px; max-height: 320px; overflow-y: auto; line-height: 1.5;
   }
-  .setup-actions { display: flex; gap: 12px; align-items: center; }
+  .setup-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .install-btn {
     display: inline-flex; align-items: center; gap: 8px;
     background: #238636; border: 1px solid #2ea043; border-radius: 8px;
@@ -118,6 +228,12 @@
   }
   .install-btn:hover { background: #2ea043; }
   .install-btn.copied { background: #1a7f37; }
+  .config-btn {
+    background: #21262d; border: 1px solid #30363d; border-radius: 6px;
+    padding: 8px 16px; color: #7d8590; font-family: inherit; font-size: 13px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .config-btn:hover { border-color: #58a6ff; color: #e6edf3; }
   .reset-btn {
     background: none; border: 1px solid #30363d; border-radius: 6px;
     padding: 8px 16px; color: #7d8590; font-family: inherit; font-size: 13px;
@@ -127,22 +243,34 @@
 
   .note { color: #484f58; font-size: 11px; margin-top: 36px; text-align: center; line-height: 1.6; }
 
+  /* ─── Section Divider ───────────────────── */
+  .section-gap { margin-top: 48px; }
+
   @media (max-width: 600px) {
     body { padding: 24px; }
     .card { grid-template-columns: 1fr; }
-    .field.wide { grid-column: 1; }
+    .field.wide, .settings-grid .field-wide { grid-column: 1; }
     .voice-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .settings-grid { grid-template-columns: 1fr; }
+    .toggles-grid { grid-template-columns: 1fr 1fr; }
+    .theme-options { flex-wrap: wrap; }
+    .mode-picker { flex-wrap: wrap; }
   }
 </style>
 </head>
 <body>
 
-<h1>🎙️ Project Voices</h1>
+<h1>🎙️ Terminal Voice</h1>
 <p class="sub">
-  Give each project a unique voice identity. When Claude finishes a task, it speaks the project name
-  in the assigned voice. Open in <strong>Safari</strong> for the best voice preview.
+  Configure your terminal's voice, status line, and personality. Pick voices, adjust the status
+  bar, add custom quotes, and generate your install script. Open in <strong>Safari</strong> for voice preview.
 </p>
 
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PROJECT VOICES                                  -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<h2>Project Voices</h2>
 <div class="projects" id="projects"></div>
 
 <div class="actions">
@@ -166,22 +294,113 @@
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════════ -->
+<!-- STATUS LINE CONFIGURATION                       -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<div class="section-gap"></div>
+
+<div class="config-panel">
+  <h2>Status Line Preview</h2>
+  <div class="terminal">
+    <div class="term-chrome">
+      <span class="term-dot r"></span>
+      <span class="term-dot y"></span>
+      <span class="term-dot g"></span>
+      <span class="term-title">Terminal Voice</span>
+    </div>
+    <div class="term-body" id="termBody"></div>
+  </div>
+
+  <h2>Theme</h2>
+  <div class="theme-options" id="themeOptions">
+    <button class="theme-btn selected" onclick="setTheme('full')">Full — 3 lines</button>
+    <button class="theme-btn" onclick="setTheme('standard')">Standard — 2 lines</button>
+    <button class="theme-btn" onclick="setTheme('minimal')">Minimal — 1 line</button>
+  </div>
+
+  <h2>Settings</h2>
+  <div class="settings-grid">
+    <div class="field">
+      <label>Weather Location</label>
+      <div class="loc-row">
+        <input type="text" id="weatherLoc" placeholder="City or City, State" onchange="updStatus('weatherLocation',this.value)">
+        <button class="detect-btn" onclick="detectLocation()">📍 Detect</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Temperature Units</label>
+      <div class="unit-toggle" id="unitToggle">
+        <button class="unit-btn selected" onclick="setUnit('u')">°F</button>
+        <button class="unit-btn" onclick="setUnit('m')">°C</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Eye Break Interval</label>
+      <div class="slider-row">
+        <input type="range" min="15" max="60" value="25" id="eyeBreak" oninput="updEyeBreak(this.value)">
+        <span class="slider-val" id="eyeVal">25 min</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Sections</h2>
+  <div class="toggles-grid" id="sectionToggles"></div>
+
+  <div style="margin-top:20px">
+    <h2>Sounds</h2>
+    <div class="toggles-grid" id="soundToggles"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- CUSTOM QUOTES                                   -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<div class="config-panel">
+  <h2>Custom Quotes</h2>
+  <p style="color:#7d8590;font-size:13px;margin-bottom:16px">
+    Added to the built-in rotation. Shows in the status line on the "full" theme.
+  </p>
+  <div class="quotes-list" id="quotesList"></div>
+  <div class="add-quote-row">
+    <input type="text" id="newQuote" placeholder="Add a motivational quote..." onkeydown="if(event.key==='Enter')addQuote()">
+    <button class="add-quote-btn" onclick="addQuote()">+ Add</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- INSTALL SCRIPT                                  -->
+<!-- ═══════════════════════════════════════════════ -->
+
 <div class="setup">
   <h2>Install</h2>
-  <p>Copy this script and run it in your terminal. It pre-generates voice clips and writes your notification hook.</p>
+  <p>Generated setup script — copy and run in your terminal.</p>
+  <div class="mode-picker" id="modePicker">
+    <button class="mode-btn selected" onclick="setMode('full')">Full Install</button>
+    <button class="mode-btn" onclick="setMode('voices')">Voices Only</button>
+    <button class="mode-btn" onclick="setMode('statusline')">Status Line Only</button>
+  </div>
   <div class="script-box" id="scriptBox"></div>
   <div class="setup-actions">
     <button class="install-btn" id="copyBtn" onclick="copyScript()">📋 Copy Setup Script</button>
-    <button class="reset-btn" onclick="resetAll()">↺ Reset to Defaults</button>
+    <button class="config-btn" onclick="exportJSON()">💾 Export</button>
+    <button class="config-btn" onclick="document.getElementById('importFile').click()">📂 Import</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(this)">
+    <button class="config-btn" onclick="shareURL()">🔗 Share</button>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
   </div>
 </div>
 
 <p class="note">
   macOS text-to-speech · Browser preview via Web Speech API ·
-  Download more voices in System Settings → Accessibility → Spoken Content
+  Download more voices in System Settings → Accessibility → Spoken Content<br>
+  Terminal Voice is free and open-source · <a href="https://github.com/ChordColor/terminal-voice" style="color:#58a6ff">GitHub</a>
 </p>
 
 <script>
+// ─── Voice Database ────────────────────────────────
+
 var voiceDb = {
   female: [
     { id: 'Allison', accent: 'American', desc: 'Warm, natural' },
@@ -211,6 +430,8 @@ var voiceDb = {
   ]
 };
 
+// ─── Defaults ──────────────────────────────────────
+
 var defaultProjects = [
   { dir: 'chordcolor', label: 'Chord Color', word: 'Chord', voice: 'Daniel', volume: 50, rate: 50 },
   { dir: 'noisemap', label: 'Noise Map', word: 'Noise', voice: 'Karen', volume: 50, rate: 50 },
@@ -219,25 +440,54 @@ var defaultProjects = [
   { dir: '*', label: 'Default', word: 'Done', voice: 'Samantha', volume: 50, rate: 50 }
 ];
 
-// ─── State ──────────────────────────────────────────
+var defaultStatusConfig = {
+  weatherLocation: '',
+  weatherUnits: 'u',
+  eyeBreakMinutes: 25,
+  theme: 'full',
+  showWeather: true,
+  showMoon: true,
+  showEyes: true,
+  showQuotes: true,
+  showSun: true,
+  showDirty: true,
+  soundEyes: true,
+  soundRateLimit: true,
+  soundMilestones: true
+};
 
-var projects;
-try {
-  var saved = localStorage.getItem('projectVoices');
-  projects = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultProjects));
-} catch(e) {
-  projects = JSON.parse(JSON.stringify(defaultProjects));
+// ─── State ─────────────────────────────────────────
+
+var projects, statusConfig, customQuotes, installMode = 'full';
+
+function loadState() {
+  try {
+    var sp = localStorage.getItem('projectVoices');
+    projects = sp ? JSON.parse(sp) : JSON.parse(JSON.stringify(defaultProjects));
+  } catch(e) { projects = JSON.parse(JSON.stringify(defaultProjects)); }
+
+  try {
+    var sc = localStorage.getItem('tvStatusConfig');
+    statusConfig = sc ? JSON.parse(sc) : JSON.parse(JSON.stringify(defaultStatusConfig));
+  } catch(e) { statusConfig = JSON.parse(JSON.stringify(defaultStatusConfig)); }
+
+  try {
+    var cq = localStorage.getItem('tvCustomQuotes');
+    customQuotes = cq ? JSON.parse(cq) : [];
+  } catch(e) { customQuotes = []; }
 }
+
+function saveAll() {
+  localStorage.setItem('projectVoices', JSON.stringify(projects));
+  localStorage.setItem('tvStatusConfig', JSON.stringify(statusConfig));
+  localStorage.setItem('tvCustomQuotes', JSON.stringify(customQuotes));
+  renderScript();
+  renderPreview();
+}
+
+// ─── Web Speech API ────────────────────────────────
 
 var bVoices = [];
-
-function save() {
-  localStorage.setItem('projectVoices', JSON.stringify(projects));
-  renderScript();
-}
-
-// ─── Web Speech API ─────────────────────────────────
-
 function loadVoices() { bVoices = speechSynthesis.getVoices(); }
 if (typeof speechSynthesis !== 'undefined') {
   speechSynthesis.onvoiceschanged = loadVoices;
@@ -262,7 +512,9 @@ function speak(text, voiceName, vol, rate) {
   return u;
 }
 
-// ─── Helpers ────────────────────────────────────────
+// ─── Helpers ───────────────────────────────────────
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function rateLabel(v) {
   if (v < 15) return 'Very Slow';
@@ -292,7 +544,7 @@ function voiceOptions(selected) {
   return html;
 }
 
-// ─── Project Cards ──────────────────────────────────
+// ─── Project Cards ─────────────────────────────────
 
 function renderProjects() {
   var c = document.getElementById('projects');
@@ -338,11 +590,8 @@ function renderProjects() {
       '<button class="preview-btn" id="pb' + i + '" onclick="preview(' + i + ')">\u25B6 Preview</button>';
     c.appendChild(d);
   }
-  renderScript();
   renderGallery();
 }
-
-function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 
 function upd(i, k, v) {
   projects[i][k] = v;
@@ -350,7 +599,7 @@ function upd(i, k, v) {
     projects[i].label = v.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, function(s) { return s.toUpperCase(); });
     projects[i].word = projects[i].label.split(' ')[0];
   }
-  save();
+  saveAll();
   renderProjects();
 }
 
@@ -358,7 +607,7 @@ function updSlider(i, k, v) {
   projects[i][k] = parseInt(v);
   if (k === 'volume') document.getElementById('sv' + i).textContent = v + '%';
   else document.getElementById('sr' + i).textContent = rateLabel(parseInt(v));
-  save();
+  saveAll();
 }
 
 function preview(i) {
@@ -372,31 +621,16 @@ function preview(i) {
   setTimeout(done, 3000);
 }
 
-function rmProject(i) {
-  projects.splice(i, 1);
-  save();
-  renderProjects();
-}
+function rmProject(i) { projects.splice(i, 1); saveAll(); renderProjects(); }
 
 function addProject() {
   var idx = -1;
   for (var i = 0; i < projects.length; i++) { if (projects[i].dir === '*') { idx = i; break; } }
   var np = { dir: 'newproject', label: 'New Project', word: 'New', voice: 'Samantha', volume: 50, rate: 50 };
-  if (idx >= 0) projects.splice(idx, 0, np);
-  else projects.push(np);
-  save();
+  if (idx >= 0) projects.splice(idx, 0, np); else projects.push(np);
+  saveAll();
   renderProjects();
 }
-
-function resetAll() {
-  if (confirm('Reset all projects to defaults?')) {
-    projects = JSON.parse(JSON.stringify(defaultProjects));
-    save();
-    renderProjects();
-  }
-}
-
-// ─── Test All ───────────────────────────────────────
 
 function testAll() {
   var btn = document.getElementById('testBtn');
@@ -404,11 +638,7 @@ function testAll() {
   btn.textContent = '\uD83D\uDD0A Testing...';
   var i = 0;
   function next() {
-    if (i >= projects.length) {
-      btn.classList.remove('playing');
-      btn.textContent = '\uD83D\uDD0A Test All';
-      return;
-    }
+    if (i >= projects.length) { btn.classList.remove('playing'); btn.textContent = '\uD83D\uDD0A Test All'; return; }
     var p = projects[i];
     var u = speak(p.word, p.voice, p.volume, p.rate);
     i++;
@@ -420,7 +650,7 @@ function testAll() {
   next();
 }
 
-// ─── Voice Gallery ──────────────────────────────────
+// ─── Voice Gallery ─────────────────────────────────
 
 function renderGallery() {
   var usedVoices = {};
@@ -453,47 +683,331 @@ function renderGallery() {
   }
 }
 
-// ─── Install Script ─────────────────────────────────
+// ─── Status Line Config ────────────────────────────
+
+var sectionToggles = [
+  { key: 'showWeather', label: 'Weather' },
+  { key: 'showSun', label: 'Sunrise/Sunset' },
+  { key: 'showMoon', label: 'Moon Phase' },
+  { key: 'showEyes', label: 'Eye Break' },
+  { key: 'showDirty', label: 'Git Changes' },
+  { key: 'showQuotes', label: 'Quotes' }
+];
+
+var soundToggles = [
+  { key: 'soundEyes', label: 'Eye Break' },
+  { key: 'soundRateLimit', label: 'Rate Limit' },
+  { key: 'soundMilestones', label: 'Milestones' }
+];
+
+function renderToggles() {
+  function makeRow(t) {
+    return '<div class="toggle-row">' +
+      '<span class="toggle-label">' + t.label + '</span>' +
+      '<label class="toggle">' +
+        '<input type="checkbox"' + (statusConfig[t.key] ? ' checked' : '') +
+        ' onchange="toggleCfg(\'' + t.key + '\',this.checked)">' +
+        '<span class="toggle-slider"></span>' +
+      '</label>' +
+    '</div>';
+  }
+
+  var sh = '', so = '';
+  for (var i = 0; i < sectionToggles.length; i++) sh += makeRow(sectionToggles[i]);
+  for (var j = 0; j < soundToggles.length; j++) so += makeRow(soundToggles[j]);
+  document.getElementById('sectionToggles').innerHTML = sh;
+  document.getElementById('soundToggles').innerHTML = so;
+}
+
+function renderStatusUI() {
+  document.getElementById('weatherLoc').value = statusConfig.weatherLocation;
+  document.getElementById('eyeBreak').value = statusConfig.eyeBreakMinutes;
+  document.getElementById('eyeVal').textContent = statusConfig.eyeBreakMinutes + ' min';
+
+  // Theme buttons
+  var btns = document.querySelectorAll('#themeOptions .theme-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle('selected', btns[i].textContent.toLowerCase().indexOf(statusConfig.theme) >= 0);
+  }
+
+  // Unit buttons
+  var ub = document.querySelectorAll('#unitToggle .unit-btn');
+  ub[0].classList.toggle('selected', statusConfig.weatherUnits === 'u');
+  ub[1].classList.toggle('selected', statusConfig.weatherUnits === 'm');
+
+  renderToggles();
+}
+
+function toggleCfg(key, val) { statusConfig[key] = val; saveAll(); }
+function updStatus(key, val) { statusConfig[key] = val; saveAll(); }
+
+function setTheme(t) {
+  statusConfig.theme = t;
+  saveAll();
+  renderStatusUI();
+}
+
+function setUnit(u) {
+  statusConfig.weatherUnits = u;
+  saveAll();
+  renderStatusUI();
+}
+
+function updEyeBreak(v) {
+  statusConfig.eyeBreakMinutes = parseInt(v);
+  document.getElementById('eyeVal').textContent = v + ' min';
+  saveAll();
+}
+
+function detectLocation() {
+  var btn = document.querySelector('.detect-btn');
+  btn.textContent = '...';
+  fetch('https://ipinfo.io/city')
+    .then(function(r) { return r.text(); })
+    .then(function(city) {
+      city = city.trim();
+      if (city) {
+        document.getElementById('weatherLoc').value = city;
+        statusConfig.weatherLocation = city;
+        saveAll();
+        btn.textContent = '✓ ' + city;
+      } else {
+        btn.textContent = '📍 Detect';
+      }
+    })
+    .catch(function() { btn.textContent = '📍 Detect'; });
+  setTimeout(function() { btn.textContent = '📍 Detect'; }, 5000);
+}
+
+// ─── Terminal Preview ──────────────────────────────
+
+var termColors = [
+  '#ff7b72','#e3b341','#7ee787','#56d4dd','#58a6ff','#d2a8ff',
+  '#ffa198','#f0c74f','#aff5b4','#a5d6ff','#79c0ff','#e8b4f8'
+];
+
+function tc(text, idx) { return '<span style="color:' + termColors[idx % 12] + '">' + esc(text) + '</span>'; }
+function dim(text) { return '<span class="term-dim">' + esc(text) + '</span>'; }
+
+function termBar(pct, label, idx) {
+  var w = 20;
+  var text = ' ' + label + ' ';
+  while (text.length < w) text += ' ';
+  text = text.substring(0, w);
+  var filled = Math.round(pct * w / 100);
+  if (pct > 0 && filled < 1) filled = 1;
+  var color = termColors[idx % 12];
+  var ft = esc(text.substring(0, filled));
+  var et = esc(text.substring(filled));
+  return '<span style="color:#fff;background:' + color + '">' + ft + '</span>' +
+         '<span style="color:' + color + ';background:#484f58">' + et + '</span>';
+}
+
+function rainbowText(text) {
+  var h = '';
+  for (var i = 0; i < text.length; i++) {
+    h += '<span style="color:' + termColors[i % 12] + '">' + esc(text[i]) + '</span>';
+  }
+  return h;
+}
+
+function renderPreview() {
+  var cfg = statusConfig;
+  var sep = dim(' \u2502 ');
+  var projName = (projects.length > 0 && projects[0].dir !== '*') ? projects[0].dir : 'myproject';
+  var eyeMin = cfg.eyeBreakMinutes - 1;
+  var tempVal = cfg.weatherUnits === 'u' ? '72\u00b0' : '22\u00b0';
+  var windVal = cfg.weatherUnits === 'u' ? '\u2199\ufe0f8mph' : '\u2199\ufe0f13km/h';
+
+  // Quotes
+  var defaultQuotes = ['Ship it.', 'Trust the process.', 'Code is poetry.', 'Breathe.'];
+  var allQ = defaultQuotes.concat(customQuotes);
+  var quote = allQ[Math.floor(Date.now() / 10000) % allQ.length];
+
+  // Moon
+  var now = Math.floor(Date.now() / 1000);
+  var moons = ['\ud83c\udf11','\ud83c\udf12','\ud83c\udf13','\ud83c\udf14','\ud83c\udf15','\ud83c\udf16','\ud83c\udf17','\ud83c\udf18'];
+  var moonPhase = ((now - 947182440) % 2551444) * 8 / 2551444 | 0;
+  var moon = moons[moonPhase] || moons[0];
+
+  // Time
+  var d = new Date();
+  var h = d.getHours() % 12 || 12;
+  var m = ('0' + d.getMinutes()).slice(-2);
+  var timeStr = h + ':' + m;
+
+  var html = '';
+
+  // Line 1: bars (all themes)
+  html += termBar(42, '42% context', 0) + ' ' + termBar(12, '12% week 156H', 1) + ' ' + termBar(8, '8% session 284M', 2);
+  html += '\n';
+
+  // Line 2: time + dirty + eyes (standard + full)
+  if (cfg.theme !== 'minimal') {
+    var ci = 0;
+    var line2 = tc(timeStr, ci++);
+    if (cfg.showDirty) line2 += sep + tc('2\u2206', ci++);
+    if (cfg.showEyes) line2 += sep + tc('eyes', ci++) + ' ' + tc(eyeMin + 'M', ci++);
+    html += line2 + '\n';
+  }
+
+  // Line 3: project + sun + moon + weather + quote (full only)
+  if (cfg.theme === 'full') {
+    var ci2 = 0;
+    var line3 = rainbowText(projName);
+    if (cfg.showSun) line3 += sep + tc('set', ci2++) + ' ' + tc('2H34M', ci2++);
+    if (cfg.showMoon) line3 += sep + moon;
+    if (cfg.showWeather) line3 += sep + tc(tempVal, ci2++) + sep + tc(windVal, ci2++);
+    if (cfg.showQuotes) line3 += sep + tc(quote, ci2++);
+    html += line3;
+  }
+
+  document.getElementById('termBody').innerHTML = html;
+}
+
+// ─── Custom Quotes ─────────────────────────────────
+
+function renderQuotes() {
+  var el = document.getElementById('quotesList');
+  if (customQuotes.length === 0) {
+    el.innerHTML = '<div style="color:#484f58;font-size:13px;padding:8px 0">No custom quotes yet.</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < customQuotes.length; i++) {
+    html += '<div class="quote-item">' +
+      '<span class="quote-text">' + esc(customQuotes[i]) + '</span>' +
+      '<button class="quote-remove" onclick="rmQuote(' + i + ')">\u2715</button>' +
+    '</div>';
+  }
+  el.innerHTML = html;
+}
+
+function addQuote() {
+  var input = document.getElementById('newQuote');
+  var q = input.value.trim();
+  if (!q) return;
+  customQuotes.push(q);
+  input.value = '';
+  saveAll();
+  renderQuotes();
+}
+
+function rmQuote(i) {
+  customQuotes.splice(i, 1);
+  saveAll();
+  renderQuotes();
+}
+
+// ─── Install Script Generation ─────────────────────
+
+function setMode(m) {
+  installMode = m;
+  var btns = document.querySelectorAll('#modePicker .mode-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle('selected', btns[i].textContent.toLowerCase().indexOf(m) >= 0 ||
+      (m === 'full' && btns[i].textContent.indexOf('Full') >= 0) ||
+      (m === 'voices' && btns[i].textContent.indexOf('Voices') >= 0) ||
+      (m === 'statusline' && btns[i].textContent.indexOf('Status') >= 0));
+  }
+  renderScript();
+}
 
 function renderScript() {
+  var mode = installMode;
+  var cfg = statusConfig;
+
   function wpm(r) { return Math.round(90 + (r / 100) * 270); }
   function vol(v) { return (v / 100).toFixed(2); }
   function key(p) { return p.dir === '*' ? 'default' : p.dir; }
+  function b(v) { return v ? '1' : '0'; }
 
   var s = '#!/usr/bin/env bash\n';
-  s += '# Project Voices setup — generated by chime-picker.html\n\n';
-  s += 'echo "🎙️ Setting up project voices..."\n';
+  s += '# Terminal Voice setup \u2014 generated by the web configurator\n\n';
+  s += 'echo "\ud83c\udf99\ufe0f Setting up Terminal Voice..."\n';
   s += 'mkdir -p ~/.claude/voices\n\n';
-  s += '# Generate voice clips\n';
-  for (var i = 0; i < projects.length; i++) {
-    var p = projects[i];
-    s += 'say -v ' + p.voice + ' -r ' + wpm(p.rate) + ' -o ~/.claude/voices/' + key(p) + '.aiff "' + p.word + '"\n';
-    s += 'echo "  \u2713 ' + p.label + ' (' + p.voice + ')"\n';
+
+  // Config file (full + statusline modes)
+  if (mode === 'full' || mode === 'statusline') {
+    s += '# \u2500\u2500\u2500 Configuration \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n';
+    s += "cat > ~/.claude/terminal-voice.conf << 'CONFEOF'\n";
+    s += 'WEATHER_LOCATION="' + cfg.weatherLocation + '"\n';
+    s += 'WEATHER_UNITS="' + cfg.weatherUnits + '"\n';
+    s += 'EYE_BREAK_MINUTES=' + cfg.eyeBreakMinutes + '\n';
+    s += 'STATUS_THEME="' + cfg.theme + '"\n';
+    s += 'STATUS_SHOW_WEATHER=' + b(cfg.showWeather) + '\n';
+    s += 'STATUS_SHOW_MOON=' + b(cfg.showMoon) + '\n';
+    s += 'STATUS_SHOW_EYES=' + b(cfg.showEyes) + '\n';
+    s += 'STATUS_SHOW_QUOTES=' + b(cfg.showQuotes) + '\n';
+    s += 'STATUS_SHOW_SUN=' + b(cfg.showSun) + '\n';
+    s += 'STATUS_SHOW_DIRTY=' + b(cfg.showDirty) + '\n';
+    s += 'SOUND_EYES=' + b(cfg.soundEyes) + '\n';
+    s += 'SOUND_RATE_LIMIT=' + b(cfg.soundRateLimit) + '\n';
+    s += 'SOUND_MILESTONES=' + b(cfg.soundMilestones) + '\n';
+    s += 'DEFAULT_VOICE="Samantha"\n';
+    s += 'DEFAULT_WORD="Done"\n';
+    s += 'DEFAULT_VOLUME="0.50"\n';
+    if (customQuotes.length > 0) {
+      s += 'CUSTOM_QUOTES="' + customQuotes.join('|') + '"\n';
+    }
+    s += 'CONFEOF\n';
+    s += 'echo "  \u2713 Config written"\n\n';
   }
-  s += '\n# Write chime.sh\n';
-  s += "cat > ~/.claude/chime.sh << 'CHIMEOF'\n";
-  s += '#!/usr/bin/env bash\n';
-  s += 'dir=$(basename "$PWD")\n';
-  s += 'vd="$HOME/.claude/voices"\n';
-  s += 'pv() {\n';
-  s += '  if [ -f "$vd/${1}.aiff" ]; then afplay -v "$2" "$vd/${1}.aiff" &\n';
-  s += '  else say -v "$3" "$4" & fi\n';
-  s += '}\n';
-  s += 'case "$dir" in\n';
-  for (var j = 0; j < projects.length; j++) {
-    var q = projects[j];
-    var pat = q.dir === '*' ? '*' : q.dir;
-    s += '  ' + pat + ') pv ' + key(q) + ' ' + vol(q.volume) + ' ' + q.voice + ' "' + q.word + '" ;;\n';
+
+  // Voice clips (full + voices modes)
+  if (mode === 'full' || mode === 'voices') {
+    s += '# \u2500\u2500\u2500 Voice Clips \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n';
+    for (var i = 0; i < projects.length; i++) {
+      var p = projects[i];
+      s += 'say -v ' + p.voice + ' -r ' + wpm(p.rate) + ' -o ~/.claude/voices/' + key(p) + '.aiff "' + p.word + '"\n';
+      s += 'echo "  \u2713 ' + p.label + ' (' + p.voice + ')"\n';
+    }
+    s += '\n';
+
+    // Chime script
+    s += '# \u2500\u2500\u2500 Chime Script \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n';
+    s += "cat > ~/.claude/chime.sh << 'CHIMEOF'\n";
+    s += '#!/usr/bin/env bash\n';
+    s += 'dir=$(basename "$PWD")\n';
+    s += 'vd="$HOME/.claude/voices"\n';
+    s += 'TV_CONF="$HOME/.claude/terminal-voice.conf"\n';
+    s += 'DEFAULT_VOICE="Samantha"\n';
+    s += 'DEFAULT_WORD="Done"\n';
+    s += 'DEFAULT_VOLUME="0.50"\n';
+    s += '[ -f "$TV_CONF" ] && . "$TV_CONF"\n';
+    s += 'if [ -f "$vd/${dir}.aiff" ]; then\n';
+    s += '  afplay -v "$DEFAULT_VOLUME" "$vd/${dir}.aiff" &\n';
+    s += 'elif [ -f "$vd/default.aiff" ]; then\n';
+    s += '  afplay -v "$DEFAULT_VOLUME" "$vd/default.aiff" &\n';
+    s += 'else\n';
+    s += '  say -v "$DEFAULT_VOICE" "$DEFAULT_WORD" &\n';
+    s += 'fi\n';
+    s += 'CHIMEOF\n';
+    s += 'chmod +x ~/.claude/chime.sh\n';
+    s += 'echo "  \u2713 Chime script installed"\n\n';
   }
-  s += 'esac\n';
-  s += 'CHIMEOF\n';
-  s += 'chmod +x ~/.claude/chime.sh\n\n';
+
+  // Success message
   s += 'echo ""\n';
-  s += 'echo "✅ Voice notifications installed!"\n';
-  s += 'echo "   Test: cd ~/chordcolor && bash ~/.claude/chime.sh"\n';
+  s += 'echo "\u2705 Terminal Voice configured!"\n';
+  s += 'echo ""\n';
+  if (mode === 'full' || mode === 'statusline') {
+    s += 'echo "For the status line script, run:"\n';
+    s += 'echo "  curl -fsSL https://terminalvoice.app/install.sh | bash"\n';
+    s += 'echo ""\n';
+  }
+  s += 'echo "Add to ~/.claude/settings.json:"\n';
+  if (mode === 'full' || mode === 'statusline') {
+    s += 'echo \'  "statusLineCommand": "bash ~/.claude/statusline.sh"\'\n';
+  }
+  if (mode === 'full' || mode === 'voices') {
+    s += 'echo \'  hooks.Stop: bash ~/.claude/chime.sh\'\n';
+  }
 
   document.getElementById('scriptBox').textContent = s;
 }
+
+// ─── Clipboard ─────────────────────────────────────
 
 function copyScript() {
   var s = document.getElementById('scriptBox').textContent;
@@ -504,28 +1018,102 @@ function copyScript() {
     setTimeout(function() { btn.textContent = '\uD83D\uDCCB Copy Setup Script'; btn.classList.remove('copied'); }, 2000);
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(s).then(flash).catch(function() {
-      fallbackCopy(s); flash();
-    });
-  } else {
-    fallbackCopy(s); flash();
-  }
+    navigator.clipboard.writeText(s).then(flash).catch(function() { fallbackCopy(s); flash(); });
+  } else { fallbackCopy(s); flash(); }
 }
 
 function fallbackCopy(text) {
   var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  document.execCommand('copy');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); document.execCommand('copy');
   document.body.removeChild(ta);
 }
 
-// ─── Init ───────────────────────────────────────────
+// ─── Config Portability ────────────────────────────
 
-renderProjects();
+function exportJSON() {
+  var data = { version: 1, projects: projects, statusConfig: statusConfig, customQuotes: customQuotes };
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'terminal-voice-config.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(input) {
+  var file = input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var data = JSON.parse(e.target.result);
+      if (data.version === 1) {
+        if (data.projects) projects = data.projects;
+        if (data.statusConfig) statusConfig = data.statusConfig;
+        if (data.customQuotes) customQuotes = data.customQuotes;
+        saveAll();
+        renderAll();
+      } else { alert('Unrecognized config version.'); }
+    } catch(err) { alert('Invalid config file.'); }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+
+function shareURL() {
+  var data = { version: 1, projects: projects, statusConfig: statusConfig, customQuotes: customQuotes };
+  var hash = btoa(JSON.stringify(data));
+  var url = window.location.origin + window.location.pathname + '#' + hash;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function() { alert('Share URL copied to clipboard!'); });
+  } else {
+    fallbackCopy(url);
+    alert('Share URL copied to clipboard!');
+  }
+}
+
+function loadFromHash() {
+  var hash = window.location.hash.substring(1);
+  if (!hash) return;
+  try {
+    var data = JSON.parse(atob(hash));
+    if (data.version === 1) {
+      if (data.projects) projects = data.projects;
+      if (data.statusConfig) statusConfig = data.statusConfig;
+      if (data.customQuotes) customQuotes = data.customQuotes;
+      saveAll();
+    }
+  } catch(e) {}
+  window.location.hash = '';
+}
+
+// ─── Reset ─────────────────────────────────────────
+
+function resetAll() {
+  if (confirm('Reset everything to defaults?')) {
+    projects = JSON.parse(JSON.stringify(defaultProjects));
+    statusConfig = JSON.parse(JSON.stringify(defaultStatusConfig));
+    customQuotes = [];
+    saveAll();
+    renderAll();
+  }
+}
+
+// ─── Render All ────────────────────────────────────
+
+function renderAll() {
+  renderProjects();
+  renderStatusUI();
+  renderPreview();
+  renderQuotes();
+  renderScript();
+}
+
+// ─── Init ──────────────────────────────────────────
+
+loadState();
+loadFromHash();
+renderAll();
 </script>
 </body>
 </html>
