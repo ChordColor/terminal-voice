@@ -1,0 +1,51 @@
+# Terminal Voice — Configuration
+# Copy to ~/.claude/terminal-voice.conf and edit to your liking.
+# All values below are the defaults — uncomment and change what you want.
+
+# ─── Weather ────────────────────────────────────────
+# City or region for weather data. Leave empty to auto-detect via IP.
+# Examples: "New York", "London,UK", "Escalante,Utah"
+# WEATHER_LOCATION=""
+
+# Units: "u" = Fahrenheit/mph, "m" = Celsius/km/h
+# WEATHER_UNITS="u"
+
+# ─── Eye Break ──────────────────────────────────────
+# Pomodoro-style break reminder interval in minutes (15-60).
+# EYE_BREAK_MINUTES=25
+
+# ─── Status Line Theme ──────────────────────────────
+# "full"     = 3 lines (bars + time/dirty/eyes + project/sun/moon/weather/quote)
+# "standard" = 2 lines (bars + time/dirty/eyes)
+# "minimal"  = 1 line  (bars only)
+# STATUS_THEME="full"
+
+# ─── Section Toggles ───────────────────────────────
+# Set to 0 to hide a section. Only affects "full" and "standard" themes.
+# STATUS_SHOW_WEATHER=1
+# STATUS_SHOW_MOON=1
+# STATUS_SHOW_EYES=1
+# STATUS_SHOW_QUOTES=1
+# STATUS_SHOW_SUN=1
+# STATUS_SHOW_DIRTY=1
+
+# ─── Sound ──────────────────────────────────────────
+# Set to 0 to silence a category of audio cues.
+# SOUND_EYES=1
+# SOUND_RATE_LIMIT=1
+# SOUND_MILESTONES=1
+
+# ─── Voice Notifications ───────────────────────────
+# Fallback voice when no .aiff clip exists for the current directory.
+# Run "say -v ?" in your terminal to see all available voices.
+# DEFAULT_VOICE="Samantha"
+
+# The word spoken by the fallback voice.
+# DEFAULT_WORD="Done"
+
+# Playback volume for voice clips (0.00 = silent, 1.00 = full).
+# DEFAULT_VOLUME="0.50"
+
+# ─── Custom Quotes ──────────────────────────────────
+# Pipe-delimited list of quotes to ADD to the built-in rotation.
+# CUSTOM_QUOTES="Stay curious|Build something great|Keep shipping"
