@@ -2,6 +2,12 @@
 input=$(cat)
 ESC=$'\e'
 
+# Guard: jq is required for parsing Claude Code status data
+if ! command -v jq &>/dev/null; then
+  echo "Terminal Voice: jq not found — run: brew install jq"
+  exit 0
+fi
+
 # ─── Configuration ──────────────────────────────────
 
 TV_CONF="$HOME/.claude/terminal-voice.conf"
@@ -154,7 +160,8 @@ if [ "$STATUS_SHOW_WEATHER" -eq 1 ] || [ "$STATUS_SHOW_SUN" -eq 1 ]; then
   fi
 
   if [ -z "$temp_str" ]; then
-    raw=$(curl -sf --max-time 3 "wttr.in/${WEATHER_LOCATION}?format=%s~%S~%t~%w&${WEATHER_UNITS}" 2>/dev/null | tr -d '\r')
+    wttr_loc=$(printf '%s' "$WEATHER_LOCATION" | sed 's/ /+/g')
+    raw=$(curl -sf --max-time 3 "wttr.in/${wttr_loc}?format=%s~%S~%t~%w&${WEATHER_UNITS}" 2>/dev/null | tr -d '\r')
     if [ -n "$raw" ]; then
       sunset=$(echo "$raw" | cut -d'~' -f1 | sed 's/^ *//;s/ *$//')
       sunrise=$(echo "$raw" | cut -d'~' -f2 | sed 's/^ *//;s/ *$//')

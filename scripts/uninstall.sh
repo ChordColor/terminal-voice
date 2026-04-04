@@ -34,25 +34,25 @@ fi
 
 # ─── Clean settings.json ────────────────────────────
 
-if [ -f "$SETTINGS_FILE" ] && command -v jq &>/dev/null; then
+if [ -f "$SETTINGS_FILE" ] && command -v jq &>/dev/null && jq empty "$SETTINGS_FILE" 2>/dev/null; then
   tmp=$(mktemp)
 
-  # Remove statusLineCommand
-  jq 'del(.statusLineCommand)' "$SETTINGS_FILE" > "$tmp" 2>/dev/null && mv "$tmp" "$SETTINGS_FILE"
-
-  # Remove Stop hooks that reference chime.sh
+  # Remove statusLineCommand + chime.sh hooks in a single jq pass
   jq '
-    if .hooks.Stop then
-      .hooks.Stop = [.hooks.Stop[] | select(
-        (.hooks // []) | all(.command != "bash ~/.claude/chime.sh")
-      )]
-      | if .hooks.Stop == [] then del(.hooks.Stop) else . end
-      | if .hooks == {} then del(.hooks) else . end
-    else . end
+    del(.statusLineCommand)
+    | if .hooks.Stop then
+        .hooks.Stop = [.hooks.Stop[] | select(
+          (.hooks // []) | all(.command != "bash ~/.claude/chime.sh")
+        )]
+        | if .hooks.Stop == [] then del(.hooks.Stop) else . end
+        | if .hooks == {} then del(.hooks) else . end
+      else . end
   ' "$SETTINGS_FILE" > "$tmp" 2>/dev/null && mv "$tmp" "$SETTINGS_FILE"
 
   rm -f "$tmp"
   success "Cleaned settings.json"
+else
+  [ -f "$SETTINGS_FILE" ] && warn "Could not parse settings.json — clean manually if needed"
 fi
 
 # ─── Remove temp/cache files ────────────────────────

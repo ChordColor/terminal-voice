@@ -1062,7 +1062,7 @@ function importJSON(input) {
 
 function shareURL() {
   var data = { version: 1, projects: projects, statusConfig: statusConfig, customQuotes: customQuotes };
-  var hash = btoa(JSON.stringify(data));
+  var hash = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
   var url = window.location.origin + window.location.pathname + '#' + hash;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(function() { alert('Share URL copied to clipboard!'); });
@@ -1076,7 +1076,7 @@ function loadFromHash() {
   var hash = window.location.hash.substring(1);
   if (!hash) return;
   try {
-    var data = JSON.parse(atob(hash));
+    var data = JSON.parse(decodeURIComponent(escape(atob(hash))));
     if (data.version === 1) {
       if (data.projects) projects = data.projects;
       if (data.statusConfig) statusConfig = data.statusConfig;
