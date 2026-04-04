@@ -351,6 +351,18 @@
     <h2>Sounds</h2>
     <div class="toggles-grid" id="soundToggles"></div>
   </div>
+
+  <div style="margin-top:20px">
+    <h2>Notification Channels</h2>
+    <p style="color:#7d8590;font-size:13px;margin-bottom:12px">
+      How you receive alerts. Enable Bell and/or Push for remote access (SSH, tmux, iPad).
+    </p>
+    <div class="toggles-grid" id="notifyToggles"></div>
+    <div style="margin-top:12px">
+      <label>Push URL (ntfy.sh)</label>
+      <input type="text" id="pushUrl" placeholder="https://ntfy.sh/your-secret-topic" onchange="updStatus('notifyPushUrl',this.value)">
+    </div>
+  </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════ -->
@@ -453,7 +465,11 @@ var defaultStatusConfig = {
   showDirty: true,
   soundEyes: true,
   soundRateLimit: true,
-  soundMilestones: true
+  soundMilestones: true,
+  notifyAudio: true,
+  notifyBell: false,
+  notifyPush: false,
+  notifyPushUrl: ''
 };
 
 // ─── State ─────────────────────────────────────────
@@ -700,6 +716,12 @@ var soundToggles = [
   { key: 'soundMilestones', label: 'Milestones' }
 ];
 
+var notifyToggles = [
+  { key: 'notifyAudio', label: 'Audio (local)' },
+  { key: 'notifyBell', label: 'Bell (SSH/tmux)' },
+  { key: 'notifyPush', label: 'Push (ntfy.sh)' }
+];
+
 function renderToggles() {
   function makeRow(t) {
     return '<div class="toggle-row">' +
@@ -712,11 +734,13 @@ function renderToggles() {
     '</div>';
   }
 
-  var sh = '', so = '';
+  var sh = '', so = '', sn = '';
   for (var i = 0; i < sectionToggles.length; i++) sh += makeRow(sectionToggles[i]);
   for (var j = 0; j < soundToggles.length; j++) so += makeRow(soundToggles[j]);
+  for (var k = 0; k < notifyToggles.length; k++) sn += makeRow(notifyToggles[k]);
   document.getElementById('sectionToggles').innerHTML = sh;
   document.getElementById('soundToggles').innerHTML = so;
+  document.getElementById('notifyToggles').innerHTML = sn;
 }
 
 function renderStatusUI() {
@@ -734,6 +758,9 @@ function renderStatusUI() {
   var ub = document.querySelectorAll('#unitToggle .unit-btn');
   ub[0].classList.toggle('selected', statusConfig.weatherUnits === 'u');
   ub[1].classList.toggle('selected', statusConfig.weatherUnits === 'm');
+
+  // Push URL
+  document.getElementById('pushUrl').value = statusConfig.notifyPushUrl || '';
 
   renderToggles();
 }
@@ -944,6 +971,12 @@ function renderScript() {
     s += 'SOUND_EYES=' + b(cfg.soundEyes) + '\n';
     s += 'SOUND_RATE_LIMIT=' + b(cfg.soundRateLimit) + '\n';
     s += 'SOUND_MILESTONES=' + b(cfg.soundMilestones) + '\n';
+    s += 'NOTIFY_AUDIO=' + b(cfg.notifyAudio) + '\n';
+    s += 'NOTIFY_BELL=' + b(cfg.notifyBell) + '\n';
+    s += 'NOTIFY_PUSH=' + b(cfg.notifyPush) + '\n';
+    if (cfg.notifyPushUrl) {
+      s += 'NOTIFY_PUSH_URL="' + cfg.notifyPushUrl + '"\n';
+    }
     s += 'DEFAULT_VOICE="Samantha"\n';
     s += 'DEFAULT_WORD="Done"\n';
     s += 'DEFAULT_VOLUME="0.50"\n';

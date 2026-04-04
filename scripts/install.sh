@@ -183,6 +183,12 @@ DEFAULT_VOICE="Samantha"
 DEFAULT_WORD="Done"
 DEFAULT_VOLUME="0.50"
 
+# Notification channels (1=on, 0=off)
+NOTIFY_AUDIO=1
+NOTIFY_BELL=0
+NOTIFY_PUSH=0
+# NOTIFY_PUSH_URL="https://ntfy.sh/your-secret-topic"
+
 # Custom quotes — pipe-delimited, added to built-in rotation
 # CUSTOM_QUOTES="Stay curious|Build something great"
 CONFEOF

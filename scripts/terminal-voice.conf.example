@@ -46,6 +46,24 @@
 # Playback volume for voice clips (0.00 = silent, 1.00 = full).
 # DEFAULT_VOLUME="0.50"
 
+# ─── Notification Channels ──────────────────────────
+# How you get notified. Enable multiple for redundancy.
+#
+# Audio: plays sounds via afplay/say (only works locally on Mac speakers).
+# NOTIFY_AUDIO=1
+#
+# Bell: sends terminal bell character \a (works over SSH/tmux to iPad, etc.).
+# Requires tmux config:  set -g visual-bell off && set -g bell-action any
+# NOTIFY_BELL=0
+#
+# Push: sends push notification via ntfy.sh (works anywhere, needs iOS/Android app).
+# 1. Install the ntfy app on your device
+# 2. Subscribe to a unique topic (e.g. "tv-chase-secret-7x9k")
+# 3. Set the URL below
+# NOTIFY_PUSH=0
+# NOTIFY_PUSH_URL=""
+#   Example: NOTIFY_PUSH_URL="https://ntfy.sh/tv-chase-secret-7x9k"
+
 # ─── Custom Quotes ──────────────────────────────────
 # Pipe-delimited list of quotes to ADD to the built-in rotation.
 # CUSTOM_QUOTES="Stay curious|Build something great|Keep shipping"
