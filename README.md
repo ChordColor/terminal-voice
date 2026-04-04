@@ -64,7 +64,39 @@ Edit `~/.claude/terminal-voice.conf` or use the [web configurator](https://termi
 | `SOUND_MILESTONES` | `1` | Milestone celebration sound |
 | `DEFAULT_VOICE` | `Samantha` | Fallback voice for unknown projects |
 | `DEFAULT_VOLUME` | `0.50` | Voice clip playback volume |
+| `NOTIFY_AUDIO` | `1` | Play sounds on local Mac speakers |
+| `NOTIFY_BELL` | `0` | Send terminal bell (works over SSH/tmux) |
+| `NOTIFY_PUSH` | `0` | Send push notification via ntfy.sh |
+| `NOTIFY_PUSH_URL` | | ntfy.sh endpoint URL |
 | `CUSTOM_QUOTES` | | Pipe-delimited custom quotes |
+
+## Remote Access (SSH / tmux / iPad)
+
+If you access your Mac remotely via SSH or tmux (e.g., from iPad with Terminus), audio notifications play on the Mac's speakers — you won't hear them. Enable bell and/or push notifications instead:
+
+```bash
+# Edit your config
+vim ~/.claude/terminal-voice.conf
+
+# Add these lines:
+NOTIFY_BELL=1          # terminal bell — works over SSH/tmux
+NOTIFY_PUSH=1          # push notifications — works anywhere
+NOTIFY_PUSH_URL="https://ntfy.sh/tv-yourname-secret"
+```
+
+**Terminal bell setup** — add to your `~/.tmux.conf`:
+```
+set-option -g visual-bell off
+set-option -g bell-action any
+```
+Then configure your terminal app (Terminus, iTerm, etc.) to vibrate or play a sound on bell.
+
+**Push notification setup:**
+1. Install the [ntfy app](https://ntfy.sh) on your iPad/iPhone
+2. Subscribe to a unique topic (e.g., `tv-yourname-secret`)
+3. Set `NOTIFY_PUSH_URL` to `https://ntfy.sh/your-topic-name`
+
+You can enable all three channels simultaneously — audio for when you're at the Mac, bell for active terminal sessions, push for when the app is backgrounded.
 
 ## Manage
 

@@ -25,6 +25,10 @@ STATUS_THEME="full"
 SOUND_EYES=1
 SOUND_RATE_LIMIT=1
 SOUND_MILESTONES=1
+NOTIFY_AUDIO=1
+NOTIFY_BELL=0
+NOTIFY_PUSH=0
+NOTIFY_PUSH_URL=""
 CUSTOM_QUOTES=""
 
 [ -f "$TV_CONF" ] && . "$TV_CONF"
@@ -61,16 +65,21 @@ pbar() {
   printf "${ESC}[${fg};100m%s${ESC}[0m" "${text:$filled}"
 }
 
-# Debounced sound player
+# Debounced notification (audio + bell + push)
 play_sound() {
   local sound=$1
   local key=$2
   local debounce=${3:-60}
+  local msg="${4:-}"
   local flag="/tmp/.claude_sound_${key}"
   local last=0
   [ -f "$flag" ] && last=$(cat "$flag" 2>/dev/null)
   if [ $((now_s - ${last:-0})) -ge "$debounce" ]; then
-    afplay "/System/Library/Sounds/${sound}.aiff" 2>/dev/null &
+    [ "$NOTIFY_AUDIO" -eq 1 ] && afplay "/System/Library/Sounds/${sound}.aiff" 2>/dev/null &
+    [ "$NOTIFY_BELL" -eq 1 ] && printf '\a' > /dev/tty 2>/dev/null
+    if [ "$NOTIFY_PUSH" -eq 1 ] && [ -n "$NOTIFY_PUSH_URL" ] && [ -n "$msg" ]; then
+      curl -sf -H "Title: Terminal Voice" -d "$msg" "$NOTIFY_PUSH_URL" &>/dev/null &
+    fi
     printf '%s' "$now_s" > "$flag"
   fi
 }
@@ -273,10 +282,10 @@ re() { printf '%s' "${crazy_emoji[$((RANDOM % ${#crazy_emoji[@]}))]}" ; }
 
 # ─── Audio Cues (debounced, respects sound toggles) ─
 
-[ "$SOUND_EYES" -eq 1 ] && [ "$eye_min" -eq 0 ] && play_sound "Tink" "eyes" 120
-[ "$SOUND_RATE_LIMIT" -eq 1 ] && [ "$sess_int" -ge 80 ] && play_sound "Basso" "rate5h" 300
-[ "$SOUND_RATE_LIMIT" -eq 1 ] && [ "$week_int" -ge 80 ] && play_sound "Submarine" "rate7d" 300
-[ "$SOUND_MILESTONES" -eq 1 ] && [ "$crazy_level" -ge 3 ] && play_sound "Hero" "crazy100" 30
+[ "$SOUND_EYES" -eq 1 ] && [ "$eye_min" -eq 0 ] && play_sound "Tink" "eyes" 120 "Eye break — look away for 20 seconds"
+[ "$SOUND_RATE_LIMIT" -eq 1 ] && [ "$sess_int" -ge 80 ] && play_sound "Basso" "rate5h" 300 "Rate limit: ${sess_int}% of 5-hour limit"
+[ "$SOUND_RATE_LIMIT" -eq 1 ] && [ "$week_int" -ge 80 ] && play_sound "Submarine" "rate7d" 300 "Rate limit: ${week_int}% of weekly limit"
+[ "$SOUND_MILESTONES" -eq 1 ] && [ "$crazy_level" -ge 3 ] && play_sound "Hero" "crazy100" 30 "Legendary! ${count} refreshes!"
 
 # ─── Output Helpers ─────────────────────────────────
 

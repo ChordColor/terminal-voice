@@ -1,0 +1,61 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: 🎙️ Terminal Voice
+    - generic [ref=e4]:
+      - link "Configurator" [ref=e5] [cursor=pointer]:
+        - /url: /configure
+      - link "GitHub" [ref=e6] [cursor=pointer]:
+        - /url: https://github.com/ChordColor/terminal-voice
+  - generic [ref=e7]:
+    - heading "Give your terminal a voice." [level=1] [ref=e8]
+    - paragraph [ref=e9]: Voice notifications, rich status line, and total customization for your AI coding terminal. One command to install.
+    - generic [ref=e10]:
+      - code [ref=e11]: curl -fsSL https://terminalvoice.app/install.sh | bash
+      - button "Copy" [ref=e12] [cursor=pointer]
+    - generic [ref=e13]:
+      - generic [ref=e18]: claude ~ myproject
+      - generic [ref=e19]: 42% context 12% week 156H 8% session 284M 10:41 │ 3∆ │ eyes 14M myproject │ set 2H34M │ 🌕 │ 72° │ Ship it.
+  - generic [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]: 🎙️
+      - heading "Voice Notifications" [level=3] [ref=e23]
+      - paragraph [ref=e24]: Each project speaks its name in a unique voice when your AI agent finishes a task. Never tab back to check "is it done?" again.
+    - generic [ref=e25]:
+      - generic [ref=e26]: 📊
+      - heading "Rich Status Line" [level=3] [ref=e27]
+      - paragraph [ref=e28]: Live-updating dashboard showing context usage, rate limits with reset timers, weather, eye break reminders, and rotating quotes.
+    - generic [ref=e29]:
+      - generic [ref=e30]: 🎨
+      - heading "Web Configurator" [level=3] [ref=e31]
+      - paragraph [ref=e32]: Pick voices, adjust every setting, preview in real-time, and generate your personalized install script — all from the browser.
+  - generic [ref=e33]:
+    - heading "Three steps. Ten seconds." [level=2] [ref=e34]
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: "1"
+        - heading "Install" [level=3] [ref=e38]
+        - paragraph [ref=e39]: One command sets up everything — voices, status line, config, and Claude Code hooks.
+      - generic [ref=e40]:
+        - generic [ref=e41]: "2"
+        - heading "Customize" [level=3] [ref=e42]
+        - paragraph [ref=e43]:
+          - text: Fine-tune in the
+          - link "web configurator" [ref=e44] [cursor=pointer]:
+            - /url: /configure
+          - text: . Pick voices, toggle sections, adjust themes, add quotes.
+      - generic [ref=e45]:
+        - generic [ref=e46]: "3"
+        - heading "Code" [level=3] [ref=e47]
+        - paragraph [ref=e48]: Your terminal speaks to you. You know when tasks finish, where you stand on rate limits, and when to take a break.
+  - generic [ref=e49]:
+    - heading "Built for Claude Code. Free forever." [level=2] [ref=e50]
+    - paragraph [ref=e51]: Open-source. Zero dependencies on macOS. No accounts. No tracking.
+    - generic [ref=e52]:
+      - link "Customize Yours" [ref=e53] [cursor=pointer]:
+        - /url: /configure
+      - link "View on GitHub" [ref=e54] [cursor=pointer]:
+        - /url: https://github.com/ChordColor/terminal-voice
+  - contentinfo [ref=e55]:
+    - text: Built by Chase · MIT License ·
+    - link "GitHub" [ref=e56] [cursor=pointer]:
+      - /url: https://github.com/ChordColor/terminal-voice

@@ -1,0 +1,434 @@
+- generic [ref=e1]:
+  - heading "🎙️ Terminal Voice" [level=1] [ref=e2]
+  - paragraph [ref=e3]:
+    - text: Configure your terminal's voice, status line, and personality. Pick voices, adjust the status bar, add custom quotes, and generate your install script. Open in
+    - strong [ref=e4]: Safari
+    - text: for voice preview.
+  - heading "Project Voices" [level=2] [ref=e5]
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - generic [ref=e9]: Chord Color
+        - button "✕" [ref=e10] [cursor=pointer]
+      - generic [ref=e11]:
+        - generic [ref=e12]: Directory
+        - textbox [ref=e13]: chordcolor
+      - generic [ref=e14]:
+        - generic [ref=e15]: Spoken Word
+        - textbox [ref=e16]: Chord
+      - generic [ref=e17]:
+        - generic [ref=e18]: Voice
+        - combobox [ref=e19] [cursor=pointer]:
+          - option "Allison — American, Warm, natural"
+          - option "Ava — American, Clear, modern"
+          - option "Fiona — Scottish, Soft, lilting"
+          - option "Karen — Australian, Bright, friendly"
+          - option "Kate — British, Refined, crisp"
+          - option "Moira — Irish, Warm, melodic"
+          - option "Samantha — American, Standard, clear"
+          - option "Tessa — South African, Distinctive"
+          - option "Veena — Indian, Gentle, precise"
+          - option "Alex — American, Deep, resonant"
+          - option "Daniel — British, Warm, authoritative" [selected]
+          - option "Fred — American, Classic, robotic"
+          - option "Rishi — Indian, Clear, measured"
+          - option "Tom — American, Casual, friendly"
+          - option "Whisper — Soft whisper"
+          - option "Bells — Musical bells"
+          - option "Cellos — Cello-like tones"
+          - option "Boing — Bouncy, playful"
+          - option "Bubbles — Underwater fun"
+          - option "Zarvox — Robotic alien"
+      - generic [ref=e20]:
+        - generic [ref=e21]: Volume
+        - generic [ref=e22]:
+          - slider [ref=e23]: "50"
+          - generic [ref=e24]: 50%
+      - generic [ref=e25]:
+        - generic [ref=e26]: Speed
+        - generic [ref=e27]:
+          - slider [ref=e28]: "50"
+          - generic [ref=e29]: Normal
+      - button "▶ Preview" [ref=e30] [cursor=pointer]
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]: Noise Map
+        - button "✕" [ref=e34] [cursor=pointer]
+      - generic [ref=e35]:
+        - generic [ref=e36]: Directory
+        - textbox [ref=e37]: noisemap
+      - generic [ref=e38]:
+        - generic [ref=e39]: Spoken Word
+        - textbox [ref=e40]: Noise
+      - generic [ref=e41]:
+        - generic [ref=e42]: Voice
+        - combobox [ref=e43] [cursor=pointer]:
+          - option "Allison — American, Warm, natural"
+          - option "Ava — American, Clear, modern"
+          - option "Fiona — Scottish, Soft, lilting"
+          - option "Karen — Australian, Bright, friendly" [selected]
+          - option "Kate — British, Refined, crisp"
+          - option "Moira — Irish, Warm, melodic"
+          - option "Samantha — American, Standard, clear"
+          - option "Tessa — South African, Distinctive"
+          - option "Veena — Indian, Gentle, precise"
+          - option "Alex — American, Deep, resonant"
+          - option "Daniel — British, Warm, authoritative"
+          - option "Fred — American, Classic, robotic"
+          - option "Rishi — Indian, Clear, measured"
+          - option "Tom — American, Casual, friendly"
+          - option "Whisper — Soft whisper"
+          - option "Bells — Musical bells"
+          - option "Cellos — Cello-like tones"
+          - option "Boing — Bouncy, playful"
+          - option "Bubbles — Underwater fun"
+          - option "Zarvox — Robotic alien"
+      - generic [ref=e44]:
+        - generic [ref=e45]: Volume
+        - generic [ref=e46]:
+          - slider [ref=e47]: "50"
+          - generic [ref=e48]: 50%
+      - generic [ref=e49]:
+        - generic [ref=e50]: Speed
+        - generic [ref=e51]:
+          - slider [ref=e52]: "50"
+          - generic [ref=e53]: Normal
+      - button "▶ Preview" [ref=e54] [cursor=pointer]
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]: Life Lore
+        - button "✕" [ref=e58] [cursor=pointer]
+      - generic [ref=e59]:
+        - generic [ref=e60]: Directory
+        - textbox [ref=e61]: lifelore
+      - generic [ref=e62]:
+        - generic [ref=e63]: Spoken Word
+        - textbox [ref=e64]: Life
+      - generic [ref=e65]:
+        - generic [ref=e66]: Voice
+        - combobox [ref=e67] [cursor=pointer]:
+          - option "Allison — American, Warm, natural"
+          - option "Ava — American, Clear, modern"
+          - option "Fiona — Scottish, Soft, lilting"
+          - option "Karen — Australian, Bright, friendly"
+          - option "Kate — British, Refined, crisp"
+          - option "Moira — Irish, Warm, melodic" [selected]
+          - option "Samantha — American, Standard, clear"
+          - option "Tessa — South African, Distinctive"
+          - option "Veena — Indian, Gentle, precise"
+          - option "Alex — American, Deep, resonant"
+          - option "Daniel — British, Warm, authoritative"
+          - option "Fred — American, Classic, robotic"
+          - option "Rishi — Indian, Clear, measured"
+          - option "Tom — American, Casual, friendly"
+          - option "Whisper — Soft whisper"
+          - option "Bells — Musical bells"
+          - option "Cellos — Cello-like tones"
+          - option "Boing — Bouncy, playful"
+          - option "Bubbles — Underwater fun"
+          - option "Zarvox — Robotic alien"
+      - generic [ref=e68]:
+        - generic [ref=e69]: Volume
+        - generic [ref=e70]:
+          - slider [ref=e71]: "50"
+          - generic [ref=e72]: 50%
+      - generic [ref=e73]:
+        - generic [ref=e74]: Speed
+        - generic [ref=e75]:
+          - slider [ref=e76]: "50"
+          - generic [ref=e77]: Normal
+      - button "▶ Preview" [ref=e78] [cursor=pointer]
+    - generic [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e81]: Notes
+        - button "✕" [ref=e82] [cursor=pointer]
+      - generic [ref=e83]:
+        - generic [ref=e84]: Directory
+        - textbox [ref=e85]: notes
+      - generic [ref=e86]:
+        - generic [ref=e87]: Spoken Word
+        - textbox [ref=e88]: Notes
+      - generic [ref=e89]:
+        - generic [ref=e90]: Voice
+        - combobox [ref=e91] [cursor=pointer]:
+          - option "Allison — American, Warm, natural"
+          - option "Ava — American, Clear, modern"
+          - option "Fiona — Scottish, Soft, lilting"
+          - option "Karen — Australian, Bright, friendly"
+          - option "Kate — British, Refined, crisp"
+          - option "Moira — Irish, Warm, melodic"
+          - option "Samantha — American, Standard, clear"
+          - option "Tessa — South African, Distinctive"
+          - option "Veena — Indian, Gentle, precise"
+          - option "Alex — American, Deep, resonant"
+          - option "Daniel — British, Warm, authoritative"
+          - option "Fred — American, Classic, robotic"
+          - option "Rishi — Indian, Clear, measured"
+          - option "Tom — American, Casual, friendly" [selected]
+          - option "Whisper — Soft whisper"
+          - option "Bells — Musical bells"
+          - option "Cellos — Cello-like tones"
+          - option "Boing — Bouncy, playful"
+          - option "Bubbles — Underwater fun"
+          - option "Zarvox — Robotic alien"
+      - generic [ref=e92]:
+        - generic [ref=e93]: Volume
+        - generic [ref=e94]:
+          - slider [ref=e95]: "50"
+          - generic [ref=e96]: 50%
+      - generic [ref=e97]:
+        - generic [ref=e98]: Speed
+        - generic [ref=e99]:
+          - slider [ref=e100]: "50"
+          - generic [ref=e101]: Normal
+      - button "▶ Preview" [ref=e102] [cursor=pointer]
+    - generic [ref=e103]:
+      - generic [ref=e105]: Default
+      - generic [ref=e106]:
+        - generic [ref=e107]: Directory
+        - textbox [disabled] [ref=e108]: "*"
+      - generic [ref=e109]:
+        - generic [ref=e110]: Spoken Word
+        - textbox [ref=e111]: Done
+      - generic [ref=e112]:
+        - generic [ref=e113]: Voice
+        - combobox [ref=e114] [cursor=pointer]:
+          - option "Allison — American, Warm, natural"
+          - option "Ava — American, Clear, modern"
+          - option "Fiona — Scottish, Soft, lilting"
+          - option "Karen — Australian, Bright, friendly"
+          - option "Kate — British, Refined, crisp"
+          - option "Moira — Irish, Warm, melodic"
+          - option "Samantha — American, Standard, clear" [selected]
+          - option "Tessa — South African, Distinctive"
+          - option "Veena — Indian, Gentle, precise"
+          - option "Alex — American, Deep, resonant"
+          - option "Daniel — British, Warm, authoritative"
+          - option "Fred — American, Classic, robotic"
+          - option "Rishi — Indian, Clear, measured"
+          - option "Tom — American, Casual, friendly"
+          - option "Whisper — Soft whisper"
+          - option "Bells — Musical bells"
+          - option "Cellos — Cello-like tones"
+          - option "Boing — Bouncy, playful"
+          - option "Bubbles — Underwater fun"
+          - option "Zarvox — Robotic alien"
+      - generic [ref=e115]:
+        - generic [ref=e116]: Volume
+        - generic [ref=e117]:
+          - slider [ref=e118]: "50"
+          - generic [ref=e119]: 50%
+      - generic [ref=e120]:
+        - generic [ref=e121]: Speed
+        - generic [ref=e122]:
+          - slider [ref=e123]: "50"
+          - generic [ref=e124]: Normal
+      - button "▶ Preview" [ref=e125] [cursor=pointer]
+  - generic [ref=e126]:
+    - button "+ Add Project" [ref=e127] [cursor=pointer]
+    - button "🔊 Test All" [ref=e128] [cursor=pointer]
+  - generic [ref=e129]:
+    - heading "Voice Gallery — Click to Audition" [level=2] [ref=e130]
+    - generic [ref=e131]:
+      - heading "Female Voices" [level=3] [ref=e132]
+      - generic [ref=e133]:
+        - generic [ref=e134] [cursor=pointer]:
+          - generic [ref=e135]: ▶
+          - generic [ref=e136]:
+            - generic [ref=e137]: Allison
+            - generic [ref=e138]: American · Warm, natural
+        - generic [ref=e139] [cursor=pointer]:
+          - generic [ref=e140]: ▶
+          - generic [ref=e141]:
+            - generic [ref=e142]: Ava
+            - generic [ref=e143]: American · Clear, modern
+        - generic [ref=e144] [cursor=pointer]:
+          - generic [ref=e145]: ▶
+          - generic [ref=e146]:
+            - generic [ref=e147]: Fiona
+            - generic [ref=e148]: Scottish · Soft, lilting
+        - generic [ref=e149] [cursor=pointer]:
+          - generic [ref=e150]: ▶
+          - generic [ref=e151]:
+            - generic [ref=e152]: Karen
+            - generic [ref=e153]: Australian · Bright, friendly ✓
+        - generic [ref=e154] [cursor=pointer]:
+          - generic [ref=e155]: ▶
+          - generic [ref=e156]:
+            - generic [ref=e157]: Kate
+            - generic [ref=e158]: British · Refined, crisp
+        - generic [ref=e159] [cursor=pointer]:
+          - generic [ref=e160]: ▶
+          - generic [ref=e161]:
+            - generic [ref=e162]: Moira
+            - generic [ref=e163]: Irish · Warm, melodic ✓
+        - generic [ref=e164] [cursor=pointer]:
+          - generic [ref=e165]: ▶
+          - generic [ref=e166]:
+            - generic [ref=e167]: Samantha
+            - generic [ref=e168]: American · Standard, clear ✓
+        - generic [ref=e169] [cursor=pointer]:
+          - generic [ref=e170]: ▶
+          - generic [ref=e171]:
+            - generic [ref=e172]: Tessa
+            - generic [ref=e173]: South African · Distinctive
+        - generic [ref=e174] [cursor=pointer]:
+          - generic [ref=e175]: ▶
+          - generic [ref=e176]:
+            - generic [ref=e177]: Veena
+            - generic [ref=e178]: Indian · Gentle, precise
+    - generic [ref=e179]:
+      - heading "Male Voices" [level=3] [ref=e180]
+      - generic [ref=e181]:
+        - generic [ref=e182] [cursor=pointer]:
+          - generic [ref=e183]: ▶
+          - generic [ref=e184]:
+            - generic [ref=e185]: Alex
+            - generic [ref=e186]: American · Deep, resonant
+        - generic [ref=e187] [cursor=pointer]:
+          - generic [ref=e188]: ▶
+          - generic [ref=e189]:
+            - generic [ref=e190]: Daniel
+            - generic [ref=e191]: British · Warm, authoritative ✓
+        - generic [ref=e192] [cursor=pointer]:
+          - generic [ref=e193]: ▶
+          - generic [ref=e194]:
+            - generic [ref=e195]: Fred
+            - generic [ref=e196]: American · Classic, robotic
+        - generic [ref=e197] [cursor=pointer]:
+          - generic [ref=e198]: ▶
+          - generic [ref=e199]:
+            - generic [ref=e200]: Rishi
+            - generic [ref=e201]: Indian · Clear, measured
+        - generic [ref=e202] [cursor=pointer]:
+          - generic [ref=e203]: ▶
+          - generic [ref=e204]:
+            - generic [ref=e205]: Tom
+            - generic [ref=e206]: American · Casual, friendly ✓
+    - generic [ref=e207]:
+      - heading "Novelty Voices" [level=3] [ref=e208]
+      - generic [ref=e209]:
+        - generic [ref=e210] [cursor=pointer]:
+          - generic [ref=e211]: ▶
+          - generic [ref=e212]:
+            - generic [ref=e213]: Whisper
+            - generic [ref=e214]: Soft whisper
+        - generic [ref=e215] [cursor=pointer]:
+          - generic [ref=e216]: ▶
+          - generic [ref=e217]:
+            - generic [ref=e218]: Bells
+            - generic [ref=e219]: Musical bells
+        - generic [ref=e220] [cursor=pointer]:
+          - generic [ref=e221]: ▶
+          - generic [ref=e222]:
+            - generic [ref=e223]: Cellos
+            - generic [ref=e224]: Cello-like tones
+        - generic [ref=e225] [cursor=pointer]:
+          - generic [ref=e226]: ▶
+          - generic [ref=e227]:
+            - generic [ref=e228]: Boing
+            - generic [ref=e229]: Bouncy, playful
+        - generic [ref=e230] [cursor=pointer]:
+          - generic [ref=e231]: ▶
+          - generic [ref=e232]:
+            - generic [ref=e233]: Bubbles
+            - generic [ref=e234]: Underwater fun
+        - generic [ref=e235] [cursor=pointer]:
+          - generic [ref=e236]: ▶
+          - generic [ref=e237]:
+            - generic [ref=e238]: Zarvox
+            - generic [ref=e239]: Robotic alien
+  - generic [ref=e240]:
+    - heading "Status Line Preview" [level=2] [ref=e241]
+    - generic [ref=e242]:
+      - generic [ref=e247]: Terminal Voice
+      - generic [ref=e248]: 42% context 12% week 156H 8% session 284M
+    - heading "Theme" [level=2] [ref=e249]
+    - generic [ref=e250]:
+      - button "Full — 3 lines" [ref=e251] [cursor=pointer]
+      - button "Standard — 2 lines" [ref=e252] [cursor=pointer]
+      - button "Minimal — 1 line" [active] [ref=e253] [cursor=pointer]
+    - heading "Settings" [level=2] [ref=e254]
+    - generic [ref=e255]:
+      - generic [ref=e256]:
+        - generic [ref=e257]: Weather Location
+        - generic [ref=e258]:
+          - textbox "City or City, State" [ref=e259]
+          - button "📍 Detect" [ref=e260] [cursor=pointer]
+      - generic [ref=e261]:
+        - generic [ref=e262]: Temperature Units
+        - generic [ref=e263]:
+          - button "°F" [ref=e264] [cursor=pointer]
+          - button "°C" [ref=e265] [cursor=pointer]
+      - generic [ref=e266]:
+        - generic [ref=e267]: Eye Break Interval
+        - generic [ref=e268]:
+          - slider [ref=e269]: "25"
+          - generic [ref=e270]: 25 min
+    - heading "Sections" [level=2] [ref=e271]
+    - generic [ref=e272]:
+      - generic [ref=e336]:
+        - generic [ref=e337]: Weather
+        - generic [ref=e338]:
+          - checkbox [checked]
+      - generic [ref=e340]:
+        - generic [ref=e341]: Sunrise/Sunset
+        - generic [ref=e342]:
+          - checkbox [checked]
+      - generic [ref=e344]:
+        - generic [ref=e345]: Moon Phase
+        - generic [ref=e346]:
+          - checkbox [checked]
+      - generic [ref=e348]:
+        - generic [ref=e349]: Eye Break
+        - generic [ref=e350]:
+          - checkbox [checked]
+      - generic [ref=e352]:
+        - generic [ref=e353]: Git Changes
+        - generic [ref=e354]:
+          - checkbox [checked]
+      - generic [ref=e356]:
+        - generic [ref=e357]: Quotes
+        - generic [ref=e358]:
+          - checkbox [checked]
+    - generic [ref=e297]:
+      - heading "Sounds" [level=2] [ref=e298]
+      - generic [ref=e299]:
+        - generic [ref=e360]:
+          - generic [ref=e361]: Eye Break
+          - generic [ref=e362]:
+            - checkbox [checked]
+        - generic [ref=e364]:
+          - generic [ref=e365]: Rate Limit
+          - generic [ref=e366]:
+            - checkbox [checked]
+        - generic [ref=e368]:
+          - generic [ref=e369]: Milestones
+          - generic [ref=e370]:
+            - checkbox [checked]
+  - generic [ref=e312]:
+    - heading "Custom Quotes" [level=2] [ref=e313]
+    - paragraph [ref=e314]: Added to the built-in rotation. Shows in the status line on the "full" theme.
+    - generic [ref=e316]: No custom quotes yet.
+    - generic [ref=e317]:
+      - textbox "Add a motivational quote..." [ref=e318]
+      - button "+ Add" [ref=e319] [cursor=pointer]
+  - generic [ref=e320]:
+    - heading "Install" [level=2] [ref=e321]
+    - paragraph [ref=e322]: Generated setup script — copy and run in your terminal.
+    - generic [ref=e323]:
+      - button "Full Install" [ref=e324] [cursor=pointer]
+      - button "Voices Only" [ref=e325] [cursor=pointer]
+      - button "Status Line Only" [ref=e326] [cursor=pointer]
+    - generic [ref=e327]: "#!/usr/bin/env bash # Terminal Voice setup — generated by the web configurator echo \"🎙️ Setting up Terminal Voice...\" mkdir -p ~/.claude/voices # ─── Configuration ─────────────────── cat > ~/.claude/terminal-voice.conf << 'CONFEOF' WEATHER_LOCATION=\"\" WEATHER_UNITS=\"u\" EYE_BREAK_MINUTES=25 STATUS_THEME=\"minimal\" STATUS_SHOW_WEATHER=1 STATUS_SHOW_MOON=1 STATUS_SHOW_EYES=1 STATUS_SHOW_QUOTES=1 STATUS_SHOW_SUN=1 STATUS_SHOW_DIRTY=1 SOUND_EYES=1 SOUND_RATE_LIMIT=1 SOUND_MILESTONES=1 DEFAULT_VOICE=\"Samantha\" DEFAULT_WORD=\"Done\" DEFAULT_VOLUME=\"0.50\" CONFEOF echo \" ✓ Config written\" # ─── Voice Clips ───────────────────── say -v Daniel -r 225 -o ~/.claude/voices/chordcolor.aiff \"Chord\" echo \" ✓ Chord Color (Daniel)\" say -v Karen -r 225 -o ~/.claude/voices/noisemap.aiff \"Noise\" echo \" ✓ Noise Map (Karen)\" say -v Moira -r 225 -o ~/.claude/voices/lifelore.aiff \"Life\" echo \" ✓ Life Lore (Moira)\" say -v Tom -r 225 -o ~/.claude/voices/notes.aiff \"Notes\" echo \" ✓ Notes (Tom)\" say -v Samantha -r 225 -o ~/.claude/voices/default.aiff \"Done\" echo \" ✓ Default (Samantha)\" # ─── Chime Script ──────────────────── cat > ~/.claude/chime.sh << 'CHIMEOF' #!/usr/bin/env bash dir=$(basename \"$PWD\") vd=\"$HOME/.claude/voices\" TV_CONF=\"$HOME/.claude/terminal-voice.conf\" DEFAULT_VOICE=\"Samantha\" DEFAULT_WORD=\"Done\" DEFAULT_VOLUME=\"0.50\" [ -f \"$TV_CONF\" ] && . \"$TV_CONF\" if [ -f \"$vd/${dir}.aiff\" ]; then afplay -v \"$DEFAULT_VOLUME\" \"$vd/${dir}.aiff\" & elif [ -f \"$vd/default.aiff\" ]; then afplay -v \"$DEFAULT_VOLUME\" \"$vd/default.aiff\" & else say -v \"$DEFAULT_VOICE\" \"$DEFAULT_WORD\" & fi CHIMEOF chmod +x ~/.claude/chime.sh echo \" ✓ Chime script installed\" echo \"\" echo \"✅ Terminal Voice configured!\" echo \"\" echo \"For the status line script, run:\" echo \" curl -fsSL https://terminalvoice.app/install.sh | bash\" echo \"\" echo \"Add to ~/.claude/settings.json:\" echo ' \"statusLineCommand\": \"bash ~/.claude/statusline.sh\"' echo ' hooks.Stop: bash ~/.claude/chime.sh'"
+    - generic [ref=e328]:
+      - button "📋 Copy Setup Script" [ref=e329] [cursor=pointer]
+      - button "💾 Export" [ref=e330] [cursor=pointer]
+      - button "📂 Import" [ref=e331] [cursor=pointer]
+      - button "🔗 Share" [ref=e332] [cursor=pointer]
+      - button "↺ Reset" [ref=e333] [cursor=pointer]
+  - paragraph [ref=e334]:
+    - text: macOS text-to-speech · Browser preview via Web Speech API · Download more voices in System Settings → Accessibility → Spoken Content
+    - text: Terminal Voice is free and open-source ·
+    - link "GitHub" [ref=e335] [cursor=pointer]:
+      - /url: https://github.com/ChordColor/terminal-voice
