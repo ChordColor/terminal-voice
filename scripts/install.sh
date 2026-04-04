@@ -49,7 +49,7 @@ install_file() {
   if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/$name" ]; then
     cp "$SCRIPT_DIR/$name" "$dest"
     return 0
-  elif curl -fsSL "${BASE_URL}/$name" -o "$dest" 2>/dev/null; then
+  elif curl -fsSL "${BASE_URL}/scripts/$name" -o "$dest" 2>/dev/null; then
     return 0
   else
     return 1
