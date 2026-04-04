@@ -1,3 +1,21 @@
 {
-  "name": "terminal-voice"
+  "rewrites": [
+    { "source": "/", "destination": "/site/index.html" },
+    { "source": "/configure", "destination": "/site/configure.html" },
+    { "source": "/install.sh", "destination": "/scripts/install.sh" }
+  ],
+  "headers": [
+    {
+      "source": "/scripts/(.*).sh",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/install.sh",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  ]
 }

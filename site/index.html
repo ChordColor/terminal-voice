@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Terminal Voice — voice notifications, rich status line, and total customization for your AI coding terminal. One command to install. Free and open-source.">
+<meta property="og:title" content="Terminal Voice — Give your terminal a voice.">
+<meta property="og:description" content="Voice notifications, rich status line, and total customization for Claude Code and AI coding tools.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<title>Terminal Voice — Give your terminal a voice.</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    line-height: 1.6;
+  }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ─── Nav ───────────────────────────────── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px; max-width: 960px; margin: 0 auto;
+  }
+  .logo { font-size: 16px; font-weight: 600; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: #7d8590; font-size: 14px; }
+  .nav-links a:hover { color: #e6edf3; text-decoration: none; }
+
+  /* ─── Hero ──────────────────────────────── */
+  .hero { text-align: center; padding: 80px 48px 60px; max-width: 960px; margin: 0 auto; }
+  .hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.5px; }
+  .hero .tagline { color: #7d8590; font-size: 18px; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  .install-block {
+    display: inline-flex; align-items: center; gap: 0;
+    background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+    overflow: hidden; margin-bottom: 48px;
+  }
+  .install-block code {
+    padding: 14px 20px; font-size: 14px; color: #7ee787;
+    font-family: 'SF Mono', Menlo, monospace;
+  }
+  .install-block button {
+    padding: 14px 18px; background: #21262d; border: none; border-left: 1px solid #30363d;
+    color: #e6edf3; font-family: inherit; font-size: 13px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .install-block button:hover { background: #30363d; }
+  .install-block button.copied { background: #238636; color: #fff; }
+
+  /* ─── Terminal Demo ─────────────────────── */
+  .terminal-demo {
+    background: #010409; border: 1px solid #30363d; border-radius: 10px;
+    overflow: hidden; max-width: 700px; margin: 0 auto; text-align: left;
+  }
+  .term-chrome {
+    background: #161b22; padding: 10px 14px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid #30363d;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .term-title { color: #484f58; font-size: 12px; margin-left: 8px; }
+  .term-body {
+    padding: 16px; font-family: 'SF Mono', Menlo, 'Courier New', monospace;
+    font-size: 13px; line-height: 1.8; white-space: pre; overflow-x: auto;
+  }
+  .term-dim { color: #484f58; }
+  @keyframes bar-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.88; }
+  }
+  .term-body { animation: bar-glow 3s ease-in-out infinite; }
+
+  /* ─── Features ──────────────────────────── */
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+    max-width: 960px; margin: 0 auto; padding: 60px 48px;
+  }
+  .feature-card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 28px;
+  }
+  .feature-icon { font-size: 28px; margin-bottom: 12px; }
+  .feature-card h3 { font-size: 16px; margin-bottom: 8px; }
+  .feature-card p { color: #7d8590; font-size: 14px; line-height: 1.6; }
+
+  /* ─── How It Works ──────────────────────── */
+  .how-it-works { max-width: 960px; margin: 0 auto; padding: 60px 48px; text-align: center; }
+  .how-it-works h2 { font-size: 28px; margin-bottom: 40px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 50%; background: #161b22;
+    border: 2px solid #30363d; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px; font-size: 16px; font-weight: 600; color: #58a6ff;
+  }
+  .step h3 { font-size: 16px; margin-bottom: 8px; }
+  .step p { color: #7d8590; font-size: 14px; }
+
+  /* ─── CTA ───────────────────────────────── */
+  .cta { text-align: center; padding: 60px 48px 80px; max-width: 960px; margin: 0 auto; }
+  .cta h2 { font-size: 28px; margin-bottom: 12px; }
+  .cta > p { color: #7d8590; font-size: 16px; margin-bottom: 32px; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #238636; border: 1px solid #2ea043; border-radius: 8px;
+    padding: 14px 28px; color: #fff; font-family: inherit; font-size: 15px;
+    font-weight: 600; transition: background 0.15s; text-decoration: none;
+  }
+  .btn-primary:hover { background: #2ea043; text-decoration: none; }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #21262d; border: 1px solid #30363d; border-radius: 8px;
+    padding: 14px 28px; color: #e6edf3; font-family: inherit; font-size: 15px;
+    transition: all 0.15s; text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: #58a6ff; text-decoration: none; }
+
+  /* ─── Footer ────────────────────────────── */
+  footer {
+    text-align: center; padding: 32px 48px; color: #484f58; font-size: 12px;
+    border-top: 1px solid #21262d; max-width: 960px; margin: 0 auto;
+  }
+
+  /* ─── Responsive ────────────────────────── */
+  @media (max-width: 700px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 48px 24px 40px; }
+    .hero h1 { font-size: 28px; }
+    .hero .tagline { font-size: 15px; }
+    .install-block { flex-direction: column; }
+    .install-block code { font-size: 12px; padding: 12px 16px; }
+    .install-block button { border-left: none; border-top: 1px solid #30363d; width: 100%; padding: 10px; }
+    .features { grid-template-columns: 1fr; padding: 40px 24px; }
+    .how-it-works { padding: 40px 24px; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .cta { padding: 40px 24px 60px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .term-body { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">🎙️ Terminal Voice</span>
+  <div class="nav-links">
+    <a href="/configure">Configurator</a>
+    <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Give your terminal a voice.</h1>
+  <p class="tagline">Voice notifications, rich status line, and total customization for your AI coding terminal. One command to install.</p>
+
+  <div class="install-block">
+    <code>curl -fsSL https://terminalvoice.app/install.sh | bash</code>
+    <button onclick="copyInstall(this)">Copy</button>
+  </div>
+
+  <div class="terminal-demo">
+    <div class="term-chrome">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+      <span class="term-title">claude ~ myproject</span>
+    </div>
+    <div class="term-body" id="termDemo"></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">🎙️</div>
+    <h3>Voice Notifications</h3>
+    <p>Each project speaks its name in a unique voice when your AI agent finishes a task. Never tab back to check "is it done?" again.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📊</div>
+    <h3>Rich Status Line</h3>
+    <p>Live-updating dashboard showing context usage, rate limits with reset timers, weather, eye break reminders, and rotating quotes.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🎨</div>
+    <h3>Web Configurator</h3>
+    <p>Pick voices, adjust every setting, preview in real-time, and generate your personalized install script — all from the browser.</p>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <h2>Three steps. Ten seconds.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Install</h3>
+      <p>One command sets up everything — voices, status line, config, and Claude Code hooks.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Customize</h3>
+      <p>Fine-tune in the <a href="/configure">web configurator</a>. Pick voices, toggle sections, adjust themes, add quotes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Code</h3>
+      <p>Your terminal speaks to you. You know when tasks finish, where you stand on rate limits, and when to take a break.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Built for Claude Code. Free forever.</h2>
+  <p>Open-source. Zero dependencies on macOS. No accounts. No tracking.</p>
+  <div class="cta-buttons">
+    <a href="/configure" class="btn-primary">Customize Yours</a>
+    <a href="https://github.com/ChordColor/terminal-voice" class="btn-secondary">View on GitHub</a>
+  </div>
+</section>
+
+<footer>
+  Built by Chase &middot; MIT License &middot; <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
+</footer>
+
+<script>
+// Terminal preview colors (matching ANSI palette)
+var tc = [
+  '#ff7b72','#e3b341','#7ee787','#56d4dd','#58a6ff','#d2a8ff',
+  '#ffa198','#f0c74f','#aff5b4','#a5d6ff','#79c0ff','#e8b4f8'
+];
+
+function cs(t, i) { return '<span style="color:' + tc[i % 12] + '">' + t + '</span>'; }
+function dm(t) { return '<span class="term-dim">' + t + '</span>'; }
+
+function bar(pct, label, i) {
+  var w = 20, text = ' ' + label + ' ';
+  while (text.length < w) text += ' ';
+  text = text.substring(0, w);
+  var f = Math.round(pct * w / 100);
+  if (pct > 0 && f < 1) f = 1;
+  var c = tc[i % 12];
+  return '<span style="color:#fff;background:' + c + '">' + text.substring(0, f) + '</span>' +
+         '<span style="color:' + c + ';background:#484f58">' + text.substring(f) + '</span>';
+}
+
+function rainbow(t) {
+  var h = '';
+  for (var i = 0; i < t.length; i++) h += '<span style="color:' + tc[i % 12] + '">' + t[i] + '</span>';
+  return h;
+}
+
+// Render demo
+var moons = ['\ud83c\udf11','\ud83c\udf12','\ud83c\udf13','\ud83c\udf14','\ud83c\udf15','\ud83c\udf16','\ud83c\udf17','\ud83c\udf18'];
+var mp = ((Date.now()/1000 - 947182440) % 2551444) * 8 / 2551444 | 0;
+var d = new Date(), h = d.getHours() % 12 || 12, m = ('0'+d.getMinutes()).slice(-2);
+var sep = dm(' \u2502 ');
+
+var html = bar(42, '42% context', 0) + ' ' + bar(12, '12% week 156H', 1) + ' ' + bar(8, '8% session 284M', 2) + '\n';
+html += cs(h+':'+m, 0) + sep + cs('3\u2206', 1) + sep + cs('eyes', 2) + ' ' + cs('14M', 3) + '\n';
+html += rainbow('myproject') + sep + cs('set', 4) + ' ' + cs('2H34M', 5) + sep + moons[mp] + sep + cs('72\u00b0', 6) + sep + cs('Ship it.', 7);
+
+document.getElementById('termDemo').innerHTML = html;
+
+// Copy install command
+function copyInstall(btn) {
+  var cmd = 'curl -fsSL https://terminalvoice.app/install.sh | bash';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).then(function() { flash(btn); });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = cmd; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta); flash(btn);
+  }
+}
+function flash(btn) {
+  btn.textContent = 'Copied!'; btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+</body>
+</html>
