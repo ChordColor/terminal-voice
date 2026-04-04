@@ -2,6 +2,27 @@
 input=$(cat)
 ESC=$'\e'
 
+# ─── Configuration ──────────────────────────────────
+
+TV_CONF="$HOME/.claude/terminal-voice.conf"
+
+WEATHER_LOCATION=""
+WEATHER_UNITS="u"
+EYE_BREAK_MINUTES=25
+STATUS_SHOW_WEATHER=1
+STATUS_SHOW_MOON=1
+STATUS_SHOW_EYES=1
+STATUS_SHOW_QUOTES=1
+STATUS_SHOW_SUN=1
+STATUS_SHOW_DIRTY=1
+STATUS_THEME="full"
+SOUND_EYES=1
+SOUND_RATE_LIMIT=1
+SOUND_MILESTONES=1
+CUSTOM_QUOTES=""
+
+[ -f "$TV_CONF" ] && . "$TV_CONF"
+
 # ─── Functions ───────────────────────────────────────
 
 # Rainbow letters (uses global colors array)
@@ -19,7 +40,6 @@ rainbow_letters() {
 }
 
 # Progress bar: colored background fill with text inside, padded to fixed width
-# Args: pct, text, width
 pbar() {
   local pct=${1:-0}
   local text="${2:- }"
@@ -35,7 +55,7 @@ pbar() {
   printf "${ESC}[${fg};100m%s${ESC}[0m" "${text:$filled}"
 }
 
-# Debounced sound player (backgrounds afplay, writes timestamp to flag file)
+# Debounced sound player
 play_sound() {
   local sound=$1
   local key=$2
@@ -106,51 +126,54 @@ if [ -n "$five_pct" ]; then
   fi
 fi
 
-# Git dirty count
+# Git dirty count (skip if toggled off)
 dirty=0
-[ -n "$cwd" ] && dirty=$(git -C "$cwd" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+[ "$STATUS_SHOW_DIRTY" -eq 1 ] && [ -n "$cwd" ] && dirty=$(git -C "$cwd" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
 
 # Current time (no AM/PM)
 cur_time=$(date +"%I:%M" | sed 's/^0//')
 
-# Weather (cached 10 min)
-cache_file="/tmp/.claude_weather_escalante"
+# Weather (cached 10 min, skip if both weather and sun are off)
 temp_str=""
 wind_str=""
 sunrise=""
 sunset=""
 
-if [ -f "$cache_file" ]; then
-  cache_ts=$(sed -n '1p' "$cache_file" 2>/dev/null)
-  age=$(( now_s - ${cache_ts:-0} ))
-  if [ "$age" -lt 600 ]; then
-    temp_str=$(sed -n '2p' "$cache_file" 2>/dev/null)
-    sunrise=$(sed -n '3p' "$cache_file" 2>/dev/null)
-    sunset=$(sed -n '4p' "$cache_file" 2>/dev/null)
-    wind_str=$(sed -n '5p' "$cache_file" 2>/dev/null)
+if [ "$STATUS_SHOW_WEATHER" -eq 1 ] || [ "$STATUS_SHOW_SUN" -eq 1 ]; then
+  cache_file="/tmp/.claude_tv_weather"
+
+  if [ -f "$cache_file" ]; then
+    cache_ts=$(sed -n '1p' "$cache_file" 2>/dev/null)
+    age=$(( now_s - ${cache_ts:-0} ))
+    if [ "$age" -lt 600 ]; then
+      temp_str=$(sed -n '2p' "$cache_file" 2>/dev/null)
+      sunrise=$(sed -n '3p' "$cache_file" 2>/dev/null)
+      sunset=$(sed -n '4p' "$cache_file" 2>/dev/null)
+      wind_str=$(sed -n '5p' "$cache_file" 2>/dev/null)
+    fi
   fi
+
+  if [ -z "$temp_str" ]; then
+    raw=$(curl -sf --max-time 3 "wttr.in/${WEATHER_LOCATION}?format=%s~%S~%t~%w&${WEATHER_UNITS}" 2>/dev/null | tr -d '\r')
+    if [ -n "$raw" ]; then
+      sunset=$(echo "$raw" | cut -d'~' -f1 | sed 's/^ *//;s/ *$//')
+      sunrise=$(echo "$raw" | cut -d'~' -f2 | sed 's/^ *//;s/ *$//')
+      temp_str=$(echo "$raw" | cut -d'~' -f3 | sed 's/^ *//;s/ *$//;s/^+//')
+      wind_str=$(echo "$raw" | cut -d'~' -f4 | sed 's/^ *//;s/ *$//')
+      printf "%s\n%s\n%s\n%s\n%s\n" "$now_s" "$temp_str" "$sunrise" "$sunset" "$wind_str" > "$cache_file"
+    else
+      temp_str="--"
+      wind_str="--"
+    fi
+  fi
+  temp_str=$(echo "$temp_str" | sed 's/[FC]$//')
+  wind_str=$(echo "$wind_str" | sed 's/ //g')
 fi
 
-if [ -z "$temp_str" ]; then
-  raw=$(curl -sf --max-time 3 "wttr.in/Escalante,Utah?format=%s~%S~%t~%w&u" 2>/dev/null | tr -d '\r')
-  if [ -n "$raw" ]; then
-    sunset=$(echo "$raw" | cut -d'~' -f1 | sed 's/^ *//;s/ *$//')
-    sunrise=$(echo "$raw" | cut -d'~' -f2 | sed 's/^ *//;s/ *$//')
-    temp_str=$(echo "$raw" | cut -d'~' -f3 | sed 's/^ *//;s/ *$//;s/^+//')
-    wind_str=$(echo "$raw" | cut -d'~' -f4 | sed 's/^ *//;s/ *$//')
-    printf "%s\n%s\n%s\n%s\n%s\n" "$now_s" "$temp_str" "$sunrise" "$sunset" "$wind_str" > "$cache_file"
-  else
-    temp_str="--"
-    wind_str="--"
-  fi
-fi
-temp_str=$(echo "$temp_str" | sed 's/F$//')
-wind_str=$(echo "$wind_str" | sed 's/ //g')
-
-# Sunrise / sunset
+# Sunrise / sunset (skip if toggled off)
 sun_label=""
 sun_time=""
-if [ -n "$sunrise" ] && [ -n "$sunset" ]; then
+if [ "$STATUS_SHOW_SUN" -eq 1 ] && [ -n "$sunrise" ] && [ -n "$sunset" ]; then
   today=$(date +"%Y-%m-%d")
   rise_epoch=$(date -j -f "%Y-%m-%d %H:%M:%S" "$today $sunrise" +%s 2>/dev/null)
   set_epoch=$(date -j -f "%Y-%m-%d %H:%M:%S" "$today $sunset" +%s 2>/dev/null)
@@ -169,45 +192,58 @@ if [ -n "$sunrise" ] && [ -n "$sunset" ]; then
   fi
 fi
 
-# Moon phase
-lunar_ref=947182440
-lunar_cyc=2551444
-moon_age=$(( (now_s - lunar_ref) % lunar_cyc ))
-moon_phase=$(( moon_age * 8 / lunar_cyc ))
-case $moon_phase in
-  0) moon="🌑";; 1) moon="🌒";; 2) moon="🌓";; 3) moon="🌔";;
-  4) moon="🌕";; 5) moon="🌖";; 6) moon="🌗";; 7) moon="🌘";;
-  *) moon="🌑";;
-esac
+# Moon phase (skip if toggled off)
+moon=""
+if [ "$STATUS_SHOW_MOON" -eq 1 ]; then
+  lunar_ref=947182440
+  lunar_cyc=2551444
+  moon_age=$(( (now_s - lunar_ref) % lunar_cyc ))
+  moon_phase=$(( moon_age * 8 / lunar_cyc ))
+  case $moon_phase in
+    0) moon="🌑";; 1) moon="🌒";; 2) moon="🌓";; 3) moon="🌔";;
+    4) moon="🌕";; 5) moon="🌖";; 6) moon="🌗";; 7) moon="🌘";;
+    *) moon="🌑";;
+  esac
+fi
 
-# Eye break (25-min cycle)
-eye_secs=$(( 1500 - (now_s % 1500) ))
-eye_min=$(( eye_secs / 60 ))
+# Eye break (skip if both display and sound are off)
+eye_min=0
+if [ "$STATUS_SHOW_EYES" -eq 1 ] || [ "$SOUND_EYES" -eq 1 ]; then
+  eye_cycle=$((EYE_BREAK_MINUTES * 60))
+  eye_secs=$(( eye_cycle - (now_s % eye_cycle) ))
+  eye_min=$(( eye_secs / 60 ))
+fi
 
-# Rotating quotes
-quotes=(
-  "Every interval has a color."
-  "Ship it."
-  "Make it work, make it right, make it fast."
-  "The best code is no code."
-  "☕ Take a sip."
-  "🎵 Music is the space between the notes."
-  "Look up. The sky is right there."
-  "You're building something cool."
-  "Trust the process."
-  "What would the user want?"
-  "Simplicity is the ultimate sophistication."
-  "Done is better than perfect."
-  "🌄 Escalante sunsets hit different."
-  "Code is poetry."
-  "Breathe."
-  "🎸 Play a chord."
-  "Small steps, big vision."
-  "Delete more code than you write."
-  "🧠 Take a brain break."
-  "See the music."
-)
-quote="${quotes[$((count % ${#quotes[@]}))]}"
+# Rotating quotes (skip if toggled off)
+quote=""
+if [ "$STATUS_SHOW_QUOTES" -eq 1 ]; then
+  quotes=(
+    "Every interval has a color."
+    "Ship it."
+    "Make it work, make it right, make it fast."
+    "The best code is no code."
+    "☕ Take a sip."
+    "🎵 Music is the space between the notes."
+    "Look up. The sky is right there."
+    "You're building something cool."
+    "Trust the process."
+    "What would the user want?"
+    "Simplicity is the ultimate sophistication."
+    "Done is better than perfect."
+    "Code is poetry."
+    "Breathe."
+    "🎸 Play a chord."
+    "Small steps, big vision."
+    "Delete more code than you write."
+    "🧠 Take a brain break."
+    "See the music."
+  )
+  if [ -n "$CUSTOM_QUOTES" ]; then
+    IFS='|' read -ra cq <<< "$CUSTOM_QUOTES"
+    quotes+=("${cq[@]}")
+  fi
+  quote="${quotes[$((count % ${#quotes[@]}))]}"
+fi
 
 # ─── Full Rainbow Palette ───────────────────────────
 
@@ -228,17 +264,12 @@ else
 fi
 re() { printf '%s' "${crazy_emoji[$((RANDOM % ${#crazy_emoji[@]}))]}" ; }
 
-# ─── Audio Cues (debounced) ─────────────────────────
+# ─── Audio Cues (debounced, respects sound toggles) ─
 
-# Eye break expired → gentle Tink (once per cycle, 2-min debounce)
-[ "$eye_min" -eq 0 ] && play_sound "Tink" "eyes" 120
-
-# Rate limit warnings at 80%+ (5-min debounce)
-[ "$sess_int" -ge 80 ] && play_sound "Basso" "rate5h" 300
-[ "$week_int" -ge 80 ] && play_sound "Submarine" "rate7d" 300
-
-# Legendary milestone only (visual-only for 10th/50th)
-[ "$crazy_level" -ge 3 ] && play_sound "Hero" "crazy100" 30
+[ "$SOUND_EYES" -eq 1 ] && [ "$eye_min" -eq 0 ] && play_sound "Tink" "eyes" 120
+[ "$SOUND_RATE_LIMIT" -eq 1 ] && [ "$sess_int" -ge 80 ] && play_sound "Basso" "rate5h" 300
+[ "$SOUND_RATE_LIMIT" -eq 1 ] && [ "$week_int" -ge 80 ] && play_sound "Submarine" "rate7d" 300
+[ "$SOUND_MILESTONES" -eq 1 ] && [ "$crazy_level" -ge 3 ] && play_sound "Hero" "crazy100" 30
 
 # ─── Output Helpers ─────────────────────────────────
 
@@ -253,7 +284,7 @@ div() {
   fi
 }
 
-# ═══ LINE 1: three uniform bars, nothing else ═══
+# ═══ LINE 1: three uniform bars (all themes) ═══
 
 bar_w=20
 ctx_text=" ${used_int}% context "
@@ -269,38 +300,37 @@ pbar "$sess_int" "$sess_text" "$bar_w"
 [ "$crazy" -eq 1 ] && printf " %s" "$(re)"
 printf "${ESC}[0m\n"
 
-# ═══ LINE 2: time │ dirty │ eyes ═══
-ci=0
-[ "$crazy" -eq 1 ] && printf "%s " "$(re)"
-pc "$cur_time"
-[ "$dirty" -gt 0 ] && { div; pc "${dirty}∆"; }
-div; pc "eyes"; sp; pc "${eye_min}M"
-[ "$crazy" -eq 1 ] && printf " %s" "$(re)"
-printf "${ESC}[0m\n"
+# ═══ LINE 2: time │ dirty │ eyes (standard + full) ═══
 
-# ═══ LINE 3: project │ sun │ moon │ weather │ quote/crazy ═══
-ci=0
-[ "$crazy" -eq 1 ] && printf "%s " "$(re)"
-rainbow_letters "$project"
-if [ -n "$sun_label" ]; then
-  div; pc "$sun_label"; sp; pc "$sun_time"
+if [ "$STATUS_THEME" != "minimal" ]; then
+  ci=0
+  [ "$crazy" -eq 1 ] && printf "%s " "$(re)"
+  pc "$cur_time"
+  [ "$STATUS_SHOW_DIRTY" -eq 1 ] && [ "$dirty" -gt 0 ] && { div; pc "${dirty}∆"; }
+  [ "$STATUS_SHOW_EYES" -eq 1 ] && { div; pc "eyes"; sp; pc "${eye_min}M"; }
+  [ "$crazy" -eq 1 ] && printf " %s" "$(re)"
+  printf "${ESC}[0m\n"
 fi
-div; printf "%s" "$moon"
-[ -n "$temp_str" ] && [ "$temp_str" != "--" ] && { div; pc "$temp_str"; }
-[ -n "$wind_str" ] && [ "$wind_str" != "--" ] && { div; pc "$wind_str"; }
-div
-if [ "$crazy_level" -ge 3 ]; then
-  printf "%s " "$(re)$(re)"
-  pc "🏆 LEGENDARY! ${count}!"
-  printf " %s" "$(re)$(re)"
-elif [ "$crazy_level" -ge 2 ]; then
-  printf "%s " "$(re)"
-  pc "🎉 HALF CENTURY!"
-  printf " %s" "$(re)"
-elif [ "$crazy" -eq 1 ]; then
-  pc "✨ VIBE CHECK ✨"
-else
-  pc "$quote"
+
+# ═══ LINE 3: project │ sun │ moon │ weather │ quote (full only) ═══
+
+if [ "$STATUS_THEME" = "full" ]; then
+  ci=0
+  [ "$crazy" -eq 1 ] && printf "%s " "$(re)"
+  rainbow_letters "$project"
+  [ "$STATUS_SHOW_SUN" -eq 1 ] && [ -n "$sun_label" ] && { div; pc "$sun_label"; sp; pc "$sun_time"; }
+  [ "$STATUS_SHOW_MOON" -eq 1 ] && [ -n "$moon" ] && { div; printf "%s" "$moon"; }
+  [ "$STATUS_SHOW_WEATHER" -eq 1 ] && [ -n "$temp_str" ] && [ "$temp_str" != "--" ] && { div; pc "$temp_str"; }
+  [ "$STATUS_SHOW_WEATHER" -eq 1 ] && [ -n "$wind_str" ] && [ "$wind_str" != "--" ] && { div; pc "$wind_str"; }
+  if [ "$crazy_level" -ge 3 ]; then
+    div; printf "%s " "$(re)$(re)"; pc "LEGENDARY! ${count}!"; printf " %s" "$(re)$(re)"
+  elif [ "$crazy_level" -ge 2 ]; then
+    div; printf "%s " "$(re)"; pc "HALF CENTURY!"; printf " %s" "$(re)"
+  elif [ "$crazy" -eq 1 ]; then
+    div; pc "VIBE CHECK"
+  elif [ "$STATUS_SHOW_QUOTES" -eq 1 ] && [ -n "$quote" ]; then
+    div; pc "$quote"
+  fi
+  [ "$crazy" -eq 1 ] && printf " %s" "$(re)"
+  printf "${ESC}[0m"
 fi
-[ "$crazy" -eq 1 ] && printf " %s" "$(re)"
-printf "${ESC}[0m"
