@@ -56,6 +56,29 @@ install_file() {
   fi
 }
 
+# ─── Flags ───────────────────────────────────────────
+
+case "${1:-}" in
+  --help|-h)
+    echo "Terminal Voice Installer v${VERSION}"
+    echo ""
+    echo "Usage: bash install.sh [options]"
+    echo "   or: curl -fsSL https://terminalvoice.app/install.sh | bash"
+    echo ""
+    echo "Options:"
+    echo "  --help, -h       Show this help"
+    echo "  --version, -v    Show version"
+    echo ""
+    echo "The installer will prompt for settings interactively."
+    echo "When run via curl|bash, defaults are used if no terminal is available."
+    exit 0
+    ;;
+  --version|-v)
+    echo "Terminal Voice v${VERSION}"
+    exit 0
+    ;;
+esac
+
 # ─── Banner ──────────────────────────────────────────
 
 echo ""
@@ -220,11 +243,12 @@ for sd in "${scan_dirs[@]}"; do
   done
 done
 
-# Deduplicate and sort
+# Deduplicate and sort (bash 3.2 compatible — no readarray)
+projects=()
 if [ ${#found[@]} -gt 0 ]; then
-  readarray -t projects < <(printf '%s\n' "${found[@]}" | sort -u)
-else
-  projects=()
+  while IFS= read -r line; do
+    projects+=("$line")
+  done < <(printf '%s\n' "${found[@]}" | sort -u)
 fi
 
 if [ ${#projects[@]} -eq 0 ]; then
