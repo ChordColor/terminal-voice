@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "role": "custom",
+    "model": "opus",
+    "customName": "Claude Opus",
+    "isPersonal": false,
+    "id": "agent-1775971186953-8jbwne"
+  }
+]
