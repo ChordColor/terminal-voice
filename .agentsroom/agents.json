@@ -4,6 +4,7 @@
     "model": "opus",
     "customName": "Claude Opus",
     "isPersonal": false,
-    "id": "agent-1775971186953-8jbwne"
+    "id": "agent-1775971186953-8jbwne",
+    "claudeSessionId": "3ebb710c-642d-47f0-b184-03ef2d35e684"
   }
 ]
