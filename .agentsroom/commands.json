@@ -1,0 +1,17 @@
+{
+  "folders": [],
+  "commands": [
+    {
+      "id": "cmd-1775972328127-kwi0o2",
+      "name": "Terminal",
+      "command": "",
+      "cwd": ".",
+      "kind": "process",
+      "category": "other",
+      "folderId": null,
+      "autoExec": true,
+      "position": 0,
+      "createdAt": "2026-04-12T05:38:48.127Z"
+    }
+  ]
+}
