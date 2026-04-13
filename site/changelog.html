@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Terminal Voice changelog — what's new in each release.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<title>Changelog — Terminal Voice</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    line-height: 1.6;
+  }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ─── Nav ─────────────────────────────────── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px; max-width: 1060px; margin: 0 auto;
+  }
+  .logo { font-size: 16px; font-weight: 600; color: #e6edf3; }
+  .logo:hover { text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: #7d8590; font-size: 14px; }
+  .nav-links a:hover { color: #e6edf3; text-decoration: none; }
+
+  /* ─── Page header ──────────────────────────── */
+  .page-header {
+    max-width: 1060px; margin: 0 auto; padding: 60px 48px 48px;
+    border-bottom: 1px solid #21262d;
+  }
+  .page-header h1 {
+    font-size: 40px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .page-header p {
+    color: #8b949e; font-size: 17px; line-height: 1.7;
+  }
+
+  /* ─── Timeline ─────────────────────────────── */
+  .timeline {
+    max-width: 760px; margin: 0 auto; padding: 56px 48px 80px;
+  }
+
+  .release {
+    position: relative;
+    padding-left: 28px;
+    border-left: 2px solid #30363d;
+    margin-bottom: 56px;
+  }
+  .release:last-child { margin-bottom: 0; }
+
+  .release::before {
+    content: '';
+    position: absolute;
+    left: -6px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #2ea043;
+    border: 2px solid #0d1117;
+  }
+
+  .release-version {
+    font-size: 20px; font-weight: 700; margin-bottom: 4px;
+  }
+  .release-date {
+    font-size: 13px; color: #484f58; margin-bottom: 20px;
+  }
+
+  .release ul {
+    list-style: none; padding: 0;
+  }
+  .release ul li {
+    display: flex; align-items: baseline; gap: 10px;
+    font-size: 14px; color: #8b949e; line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .release ul li:last-child { margin-bottom: 0; }
+
+  /* ─── Tags ─────────────────────────────────── */
+  .tag-new, .tag-fix, .tag-change {
+    display: inline-block; flex-shrink: 0;
+    font-size: 11px; font-weight: 600;
+    padding: 1px 7px; border-radius: 4px;
+    text-transform: lowercase; letter-spacing: 0.3px;
+  }
+  .tag-new    { background: #0e4429; color: #7ee787; }
+  .tag-fix    { background: #3d1d00; color: #e3b341; }
+  .tag-change { background: #1a1040; color: #d2a8ff; }
+
+  /* ─── Footer ───────────────────────────────── */
+  footer {
+    border-top: 1px solid #21262d; padding: 32px 48px;
+    max-width: 1060px; margin: 0 auto;
+    color: #484f58; font-size: 13px;
+  }
+  footer a { color: #484f58; }
+  footer a:hover { color: #8b949e; }
+
+  /* ─── Mobile ───────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .page-header { padding: 40px 24px 32px; }
+    .page-header h1 { font-size: 30px; }
+    .timeline { padding: 40px 24px 60px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">🎙️ Terminal Voice</a>
+  <div class="nav-links">
+    <a href="/docs">Docs</a>
+    <a href="/changelog">Changelog</a>
+    <a href="/configure">Configurator</a>
+    <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Changelog</h1>
+  <p>What's new in Terminal Voice.</p>
+</div>
+
+<div class="timeline">
+
+  <div class="release">
+    <div class="release-version">v0.2.0</div>
+    <div class="release-date">April 12, 2026</div>
+    <ul>
+      <li><span class="tag-new">new</span> Semantic colored percentages replace progress bars in the status line</li>
+      <li><span class="tag-new">new</span> Status line consolidated from 3 lines to 2 lines</li>
+      <li><span class="tag-new">new</span> Eye break voice reminder says "eyes" every 20 minutes</li>
+      <li><span class="tag-new">new</span> 12 documentation pages covering all features</li>
+      <li><span class="tag-new">new</span> Website: gradient hero heading, feature deep dives, About the Creator</li>
+      <li><span class="tag-new">new</span> Website: collapsible sections and sticky preview in configurator</li>
+      <li><span class="tag-fix">fix</span> Progress bar truncation bug — bars now render at consistent widths</li>
+      <li><span class="tag-fix">fix</span> Emoji removed from quotes to fix terminal column alignment</li>
+      <li><span class="tag-change">change</span> Eye break moved from status line display to voice-only notification</li>
+      <li><span class="tag-change">change</span> Rate limit labels shortened (context → ctx, week → wk, session → ses)</li>
+    </ul>
+  </div>
+
+  <div class="release">
+    <div class="release-version">v0.1.0</div>
+    <div class="release-date">April 2026</div>
+    <ul>
+      <li><span class="tag-new">new</span> Initial release</li>
+      <li><span class="tag-new">new</span> Per-project voice notifications with 60+ macOS voices</li>
+      <li><span class="tag-new">new</span> Live status line with context, rate limits, weather, moon phase</li>
+      <li><span class="tag-new">new</span> Web configurator with voice audition and live preview</li>
+      <li><span class="tag-new">new</span> Three notification channels: audio, bell, push</li>
+      <li><span class="tag-new">new</span> Milestone celebrations with seasonal emoji</li>
+      <li><span class="tag-new">new</span> One-command installer with automatic project discovery</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  Built by <a href="https://github.com/ChordColor">Chase Color</a> · MIT License · <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
+</footer>
+
+</body>
+</html>
