@@ -31,7 +31,12 @@
 
   /* ─── Hero ──────────────────────────────── */
   .hero { text-align: center; padding: 80px 48px 60px; max-width: 960px; margin: 0 auto; }
-  .hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.5px; }
+  .hero h1 {
+    font-size: 42px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ff7b72, #e3b341, #7ee787, #56d4dd, #58a6ff, #d2a8ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
   .hero .tagline { color: #7d8590; font-size: 18px; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
 
   .install-block {
@@ -64,8 +69,8 @@
   .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
   .term-title { color: #484f58; font-size: 12px; margin-left: 8px; }
   .term-body {
-    padding: 16px; font-family: 'SF Mono', Menlo, 'Courier New', monospace;
-    font-size: 13px; line-height: 1.8; white-space: pre; overflow-x: auto;
+    padding: 20px; font-family: 'SF Mono', Menlo, 'Courier New', monospace;
+    font-size: 15px; line-height: 1.8; white-space: pre; overflow-x: auto;
   }
   .term-dim { color: #484f58; }
   @keyframes bar-glow {
@@ -73,6 +78,14 @@
     50% { opacity: 0.88; }
   }
   .term-body { animation: bar-glow 3s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .terminal-demo {
+    animation: fade-up 0.8s ease-out;
+  }
 
   /* ─── Features ──────────────────────────── */
   .features {
@@ -236,7 +249,7 @@ function cs(t, i) { return '<span style="color:' + tc[i % 12] + '">' + t + '</sp
 function dm(t) { return '<span class="term-dim">' + t + '</span>'; }
 
 function bar(pct, label, i) {
-  var w = 20, text = ' ' + label + ' ';
+  var w = 12, text = ' ' + label + ' ';
   while (text.length < w) text += ' ';
   text = text.substring(0, w);
   var f = Math.round(pct * w / 100);

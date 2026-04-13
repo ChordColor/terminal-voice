@@ -116,6 +116,23 @@
   }
   .term-dim { color: #484f58; }
 
+  .sticky-preview {
+    position: sticky; top: 16px; z-index: 10;
+  }
+
+  /* ─── Collapsible Sections ─────────────── */
+  .collapsible-header {
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    user-select: none; margin-bottom: 16px;
+  }
+  .collapsible-header h2 { margin-bottom: 0; }
+  .collapse-arrow {
+    color: #484f58; font-size: 10px; transition: transform 0.2s;
+  }
+  .collapsible-header.collapsed .collapse-arrow { transform: rotate(-90deg); }
+  .collapsible-body { overflow: hidden; transition: max-height 0.3s ease, opacity 0.2s ease; }
+  .collapsible-body.collapsed { max-height: 0 !important; opacity: 0; padding: 0; }
+
   /* ─── Config Panel ──────────────────────── */
   .config-panel {
     background: #161b22; border: 1px solid #30363d; border-radius: 12px;
@@ -279,18 +296,23 @@
 </div>
 
 <div class="gallery">
-  <h2>Voice Gallery — Click to Audition</h2>
-  <div class="gallery-group">
-    <h3>Female Voices</h3>
-    <div class="voice-grid" id="fVoices"></div>
+  <div class="collapsible-header" onclick="toggleCollapse(this)">
+    <span class="collapse-arrow">▼</span>
+    <h2>Voice Gallery — Click to Audition</h2>
   </div>
-  <div class="gallery-group">
-    <h3>Male Voices</h3>
-    <div class="voice-grid" id="mVoices"></div>
-  </div>
-  <div class="gallery-group">
-    <h3>Novelty Voices</h3>
-    <div class="voice-grid" id="nVoices"></div>
+  <div class="collapsible-body" id="galleryBody">
+    <div class="gallery-group">
+      <h3>Female Voices</h3>
+      <div class="voice-grid" id="fVoices"></div>
+    </div>
+    <div class="gallery-group">
+      <h3>Male Voices</h3>
+      <div class="voice-grid" id="mVoices"></div>
+    </div>
+    <div class="gallery-group">
+      <h3>Novelty Voices</h3>
+      <div class="voice-grid" id="nVoices"></div>
+    </div>
   </div>
 </div>
 
@@ -301,15 +323,17 @@
 <div class="section-gap"></div>
 
 <div class="config-panel">
-  <h2>Status Line Preview</h2>
-  <div class="terminal">
-    <div class="term-chrome">
-      <span class="term-dot r"></span>
-      <span class="term-dot y"></span>
-      <span class="term-dot g"></span>
-      <span class="term-title">Terminal Voice</span>
+  <div class="sticky-preview">
+    <h2>Status Line Preview</h2>
+    <div class="terminal">
+      <div class="term-chrome">
+        <span class="term-dot r"></span>
+        <span class="term-dot y"></span>
+        <span class="term-dot g"></span>
+        <span class="term-title">Terminal Voice</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
     </div>
-    <div class="term-body" id="termBody"></div>
   </div>
 
   <h2>Theme</h2>
@@ -370,14 +394,19 @@
 <!-- ═══════════════════════════════════════════════ -->
 
 <div class="config-panel">
-  <h2>Custom Quotes</h2>
-  <p style="color:#7d8590;font-size:13px;margin-bottom:16px">
-    Added to the built-in rotation. Shows in the status line on the "full" theme.
-  </p>
-  <div class="quotes-list" id="quotesList"></div>
-  <div class="add-quote-row">
-    <input type="text" id="newQuote" placeholder="Add a motivational quote..." onkeydown="if(event.key==='Enter')addQuote()">
-    <button class="add-quote-btn" onclick="addQuote()">+ Add</button>
+  <div class="collapsible-header" onclick="toggleCollapse(this)">
+    <span class="collapse-arrow">▼</span>
+    <h2>Custom Quotes</h2>
+  </div>
+  <div class="collapsible-body">
+    <p style="color:#7d8590;font-size:13px;margin-bottom:16px">
+      Added to the built-in rotation. Shows in the status line on the "full" theme.
+    </p>
+    <div class="quotes-list" id="quotesList"></div>
+    <div class="add-quote-row">
+      <input type="text" id="newQuote" placeholder="Add a motivational quote..." onkeydown="if(event.key==='Enter')addQuote()">
+      <button class="add-quote-btn" onclick="addQuote()">+ Add</button>
+    </div>
   </div>
 </div>
 
@@ -411,6 +440,23 @@
 </p>
 
 <script>
+// ─── Collapsible Sections ─────────────────────────
+
+function toggleCollapse(header) {
+  header.classList.toggle('collapsed');
+  var body = header.nextElementSibling;
+  if (body.classList.contains('collapsed')) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    body.offsetHeight; // force reflow
+    body.classList.remove('collapsed');
+  } else {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    body.offsetHeight; // force reflow
+    body.style.maxHeight = '0';
+    body.classList.add('collapsed');
+  }
+}
+
 // ─── Voice Database ────────────────────────────────
 
 var voiceDb = {
@@ -817,7 +863,7 @@ function tc(text, idx) { return '<span style="color:' + termColors[idx % 12] + '
 function dim(text) { return '<span class="term-dim">' + esc(text) + '</span>'; }
 
 function termBar(pct, label, idx) {
-  var w = 20;
+  var w = 12;
   var text = ' ' + label + ' ';
   while (text.length < w) text += ' ';
   text = text.substring(0, w);
