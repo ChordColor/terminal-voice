@@ -22,7 +22,7 @@
   /* ─── Nav ───────────────────────────────── */
   nav {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 48px; max-width: 960px; margin: 0 auto;
+    padding: 20px 48px; max-width: 1060px; margin: 0 auto;
   }
   .logo { font-size: 16px; font-weight: 600; }
   .nav-links { display: flex; gap: 24px; }
@@ -30,14 +30,14 @@
   .nav-links a:hover { color: #e6edf3; text-decoration: none; }
 
   /* ─── Hero ──────────────────────────────── */
-  .hero { text-align: center; padding: 80px 48px 60px; max-width: 960px; margin: 0 auto; }
+  .hero { text-align: center; padding: 80px 48px 60px; max-width: 1060px; margin: 0 auto; }
   .hero h1 {
-    font-size: 42px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.5px;
+    font-size: 48px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.5px;
     background: linear-gradient(135deg, #ff7b72, #e3b341, #7ee787, #56d4dd, #58a6ff, #d2a8ff);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  .hero .tagline { color: #7d8590; font-size: 18px; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .hero .tagline { color: #8b949e; font-size: 19px; margin-bottom: 40px; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.7; }
 
   .install-block {
     display: inline-flex; align-items: center; gap: 0;
@@ -56,10 +56,24 @@
   .install-block button:hover { background: #30363d; }
   .install-block button.copied { background: #238636; color: #fff; }
 
+  .github-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 32px; font-size: 14px; color: #8b949e;
+  }
+  .github-badge a {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #21262d; border: 1px solid #30363d; border-radius: 6px;
+    padding: 6px 14px; color: #e6edf3; font-size: 13px;
+    transition: border-color 0.15s;
+  }
+  .github-badge a:hover { border-color: #58a6ff; text-decoration: none; }
+  .github-badge .star-icon { font-size: 14px; color: #e3b341; }
+
   /* ─── Terminal Demo ─────────────────────── */
   .terminal-demo {
     background: #010409; border: 1px solid #30363d; border-radius: 10px;
-    overflow: hidden; max-width: 700px; margin: 0 auto; text-align: left;
+    overflow: hidden; max-width: 720px; margin: 0 auto; text-align: left;
+    animation: fade-up 0.8s ease-out;
   }
   .term-chrome {
     background: #161b22; padding: 10px 14px; display: flex; align-items: center; gap: 8px;
@@ -70,38 +84,118 @@
   .term-title { color: #484f58; font-size: 12px; margin-left: 8px; }
   .term-body {
     padding: 20px; font-family: 'SF Mono', Menlo, 'Courier New', monospace;
-    font-size: 15px; line-height: 1.8; white-space: pre; overflow-x: auto;
+    font-size: 15px; line-height: 1.9; white-space: pre; overflow-x: auto;
   }
   .term-dim { color: #484f58; }
-  @keyframes bar-glow {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.88; }
-  }
-  .term-body { animation: bar-glow 3s ease-in-out infinite; }
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .terminal-demo {
-    animation: fade-up 0.8s ease-out;
+  @keyframes subtle-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.88; }
   }
 
-  /* ─── Features ──────────────────────────── */
+  /* ─── Section Headings ─────────────────── */
+  .section-heading {
+    text-align: center; max-width: 1060px; margin: 0 auto;
+    padding: 80px 48px 8px;
+  }
+  .section-heading h2 {
+    font-size: 32px; font-weight: 700; margin-bottom: 12px;
+  }
+  .section-heading p {
+    color: #8b949e; font-size: 17px; max-width: 600px; margin: 0 auto; line-height: 1.7;
+  }
+
+  /* ─── Feature Cards (overview) ──────────── */
   .features {
     display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
-    max-width: 960px; margin: 0 auto; padding: 60px 48px;
+    max-width: 1060px; margin: 0 auto; padding: 40px 48px 0;
   }
   .feature-card {
     background: #161b22; border: 1px solid #30363d; border-radius: 12px;
-    padding: 28px;
+    padding: 28px; transition: border-color 0.2s, transform 0.2s;
   }
+  .feature-card:hover { border-color: #484f58; transform: translateY(-2px); }
   .feature-icon { font-size: 28px; margin-bottom: 12px; }
   .feature-card h3 { font-size: 16px; margin-bottom: 8px; }
-  .feature-card p { color: #7d8590; font-size: 14px; line-height: 1.6; }
+  .feature-card p { color: #8b949e; font-size: 14px; line-height: 1.7; }
+
+  /* ─── Feature Deep Dives ───────────────── */
+  .deep-dive {
+    max-width: 1060px; margin: 0 auto; padding: 60px 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .deep-dive.reverse { direction: rtl; }
+  .deep-dive.reverse > * { direction: ltr; }
+  .deep-dive-text h3 {
+    font-size: 24px; font-weight: 700; margin-bottom: 12px;
+  }
+  .deep-dive-text .subtitle {
+    color: #58a6ff; font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1.5px; margin-bottom: 8px;
+  }
+  .deep-dive-text p {
+    color: #8b949e; font-size: 15px; line-height: 1.8; margin-bottom: 16px;
+  }
+  .deep-dive-text ul {
+    list-style: none; padding: 0;
+  }
+  .deep-dive-text ul li {
+    color: #8b949e; font-size: 14px; line-height: 1.8; padding-left: 20px; position: relative;
+  }
+  .deep-dive-text ul li::before {
+    content: ''; position: absolute; left: 0; top: 10px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #30363d;
+  }
+  .deep-dive-visual {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 32px; font-family: 'SF Mono', Menlo, monospace;
+    font-size: 14px; line-height: 1.9;
+  }
+  .deep-dive-visual .mini-term {
+    background: #010409; border: 1px solid #21262d; border-radius: 8px;
+    padding: 16px; font-size: 13px; line-height: 1.8; white-space: pre; overflow-x: auto;
+  }
+
+  /* Deep dive bullet color variants */
+  .deep-dive-text ul.green li::before { background: #7ee787; }
+  .deep-dive-text ul.blue li::before { background: #58a6ff; }
+  .deep-dive-text ul.purple li::before { background: #d2a8ff; }
+  .deep-dive-text ul.orange li::before { background: #e3b341; }
+
+  /* ─── Voice grid visual ────────────────── */
+  .voice-demo-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .voice-chip {
+    background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
+    padding: 8px 12px; font-size: 12px; display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  .voice-chip .name { color: #e6edf3; }
+  .voice-chip .accent { color: #484f58; font-size: 11px; }
+
+  /* ─── Stats bar ────────────────────────── */
+  .stats-bar {
+    display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+    max-width: 1060px; margin: 0 auto; padding: 48px 48px 0; text-align: center;
+  }
+  .stat-item .stat-num {
+    font-size: 36px; font-weight: 700;
+    background: linear-gradient(135deg, #7ee787, #56d4dd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-item .stat-label {
+    color: #484f58; font-size: 13px; margin-top: 4px;
+  }
 
   /* ─── How It Works ──────────────────────── */
-  .how-it-works { max-width: 960px; margin: 0 auto; padding: 60px 48px; text-align: center; }
+  .how-it-works { max-width: 1060px; margin: 0 auto; padding: 60px 48px; text-align: center; }
   .how-it-works h2 { font-size: 28px; margin-bottom: 40px; }
   .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
   .step-num {
@@ -110,12 +204,55 @@
     margin: 0 auto 16px; font-size: 16px; font-weight: 600; color: #58a6ff;
   }
   .step h3 { font-size: 16px; margin-bottom: 8px; }
-  .step p { color: #7d8590; font-size: 14px; }
+  .step p { color: #8b949e; font-size: 14px; line-height: 1.7; }
+
+  /* ─── About the Creator ─────────────────── */
+  .about-creator {
+    max-width: 1060px; margin: 0 auto; padding: 80px 48px 60px;
+    text-align: center;
+  }
+  .about-creator h2 {
+    font-size: 28px; margin-bottom: 32px;
+  }
+  .creator-card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 16px;
+    padding: 48px; max-width: 680px; margin: 0 auto;
+  }
+  .creator-name {
+    font-size: 24px; font-weight: 700; margin-bottom: 4px;
+    background: linear-gradient(135deg, #ff7b72, #e3b341, #7ee787, #56d4dd, #58a6ff, #d2a8ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; display: inline-block;
+  }
+  .creator-handle {
+    color: #484f58; font-size: 14px; margin-bottom: 20px;
+  }
+  .creator-bio {
+    color: #8b949e; font-size: 15px; line-height: 1.8; margin-bottom: 28px;
+    max-width: 520px; margin-left: auto; margin-right: auto;
+  }
+  .creator-interests {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .interest-tag {
+    background: #0d1117; border: 1px solid #30363d; border-radius: 20px;
+    padding: 8px 20px; font-size: 14px; color: #e6edf3;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .interest-tag .tag-icon { font-size: 16px; }
+  .creator-links {
+    display: flex; gap: 16px; justify-content: center;
+  }
+  .creator-links a {
+    color: #8b949e; font-size: 13px; transition: color 0.15s;
+  }
+  .creator-links a:hover { color: #e6edf3; text-decoration: none; }
 
   /* ─── CTA ───────────────────────────────── */
-  .cta { text-align: center; padding: 60px 48px 80px; max-width: 960px; margin: 0 auto; }
+  .cta { text-align: center; padding: 60px 48px 80px; max-width: 1060px; margin: 0 auto; }
   .cta h2 { font-size: 28px; margin-bottom: 12px; }
-  .cta > p { color: #7d8590; font-size: 16px; margin-bottom: 32px; }
+  .cta > p { color: #8b949e; font-size: 16px; margin-bottom: 32px; }
   .cta-buttons { display: flex; gap: 16px; justify-content: center; }
   .btn-primary {
     display: inline-flex; align-items: center; gap: 8px;
@@ -132,47 +269,78 @@
   }
   .btn-secondary:hover { border-color: #58a6ff; text-decoration: none; }
 
+  /* ─── Dividers ─────────────────────────── */
+  .section-divider {
+    max-width: 1060px; margin: 0 auto; padding: 0 48px;
+  }
+  .section-divider hr {
+    border: none; border-top: 1px solid #21262d;
+  }
+
   /* ─── Footer ────────────────────────────── */
   footer {
     text-align: center; padding: 32px 48px; color: #484f58; font-size: 12px;
-    border-top: 1px solid #21262d; max-width: 960px; margin: 0 auto;
+    border-top: 1px solid #21262d; max-width: 1060px; margin: 0 auto;
   }
 
   /* ─── Responsive ────────────────────────── */
-  @media (max-width: 700px) {
+  @media (max-width: 768px) {
     nav { padding: 16px 24px; }
     .hero { padding: 48px 24px 40px; }
-    .hero h1 { font-size: 28px; }
+    .hero h1 { font-size: 30px; }
     .hero .tagline { font-size: 15px; }
     .install-block { flex-direction: column; }
     .install-block code { font-size: 12px; padding: 12px 16px; }
     .install-block button { border-left: none; border-top: 1px solid #30363d; width: 100%; padding: 10px; }
-    .features { grid-template-columns: 1fr; padding: 40px 24px; }
+    .features { grid-template-columns: 1fr; padding: 40px 24px 0; }
+    .section-heading { padding: 60px 24px 8px; }
+    .section-heading h2 { font-size: 24px; }
+    .deep-dive { grid-template-columns: 1fr; padding: 40px 24px; gap: 24px; }
+    .deep-dive.reverse { direction: ltr; }
+    .stats-bar { gap: 32px; padding: 32px 24px 0; }
+    .stat-item .stat-num { font-size: 28px; }
     .how-it-works { padding: 40px 24px; }
     .steps { grid-template-columns: 1fr; gap: 24px; }
+    .about-creator { padding: 60px 24px 40px; }
+    .creator-card { padding: 32px 24px; }
     .cta { padding: 40px 24px 60px; }
     .cta-buttons { flex-direction: column; align-items: center; }
-    .term-body { font-size: 11px; }
+    .term-body { font-size: 12px; }
+    .voice-demo-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <span class="logo">🎙️ Terminal Voice</span>
+  <span class="logo">Terminal Voice</span>
   <div class="nav-links">
+    <a href="/docs">Docs</a>
+    <a href="/changelog">Changelog</a>
     <a href="/configure">Configurator</a>
     <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
   </div>
 </nav>
 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HERO                                               -->
+<!-- ═══════════════════════════════════════════════════ -->
+
 <section class="hero">
   <h1>Give your terminal a voice.</h1>
-  <p class="tagline">Voice notifications, rich status line, and total customization for your AI coding terminal. One command to install.</p>
+  <p class="tagline">Your AI coding terminal talks to you. Voice notifications when tasks finish. A live dashboard that tracks everything. Fully customizable. One command to install.</p>
 
   <div class="install-block">
     <code>curl -fsSL https://terminalvoice.app/install.sh | bash</code>
     <button onclick="copyInstall(this)">Copy</button>
+  </div>
+
+  <div class="github-badge">
+    <a href="https://github.com/ChordColor/terminal-voice">
+      <span class="star-icon">&#9733;</span>
+      Star on GitHub
+    </a>
+    <span>Free &amp; open-source &middot; MIT License</span>
   </div>
 
   <div class="terminal-demo">
@@ -186,23 +354,194 @@
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- STATS                                              -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">1</div>
+    <div class="stat-label">command to install</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0</div>
+    <div class="stat-label">dependencies beyond macOS</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">60+</div>
+    <div class="stat-label">built-in voices</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">notification channels</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FEATURE OVERVIEW CARDS                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<div class="section-heading">
+  <h2>Everything you need. Nothing you don't.</h2>
+  <p>Terminal Voice hooks directly into Claude Code. No extra apps, no daemons, no accounts. Just pure shell scripts that make your terminal smarter.</p>
+</div>
+
 <section class="features">
   <div class="feature-card">
     <div class="feature-icon">🎙️</div>
     <h3>Voice Notifications</h3>
-    <p>Each project speaks its name in a unique voice when your AI agent finishes a task. Never tab back to check "is it done?" again.</p>
+    <p>Each project speaks its name in a unique voice when your AI agent finishes. Samantha for the frontend, Daniel for the API, Zarvox for that weird side project.</p>
   </div>
   <div class="feature-card">
     <div class="feature-icon">📊</div>
-    <h3>Rich Status Line</h3>
-    <p>Live-updating dashboard showing context usage, rate limits with reset timers, weather, eye break reminders, and rotating quotes.</p>
+    <h3>Live Status Dashboard</h3>
+    <p>Context window usage, rate limits with reset countdowns, weather, moon phase, sunrise and sunset, git status, and rotating quotes. All updating in real time.</p>
   </div>
   <div class="feature-card">
     <div class="feature-icon">🎨</div>
     <h3>Web Configurator</h3>
-    <p>Pick voices, adjust every setting, preview in real-time, and generate your personalized install script — all from the browser.</p>
+    <p>Pick voices, adjust every setting, preview your status line live, and generate your personalized install script. All from the browser, no CLI needed.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📡</div>
+    <h3>Remote Notifications</h3>
+    <p>SSH from an iPad? Working over tmux? Terminal bell and push notifications via ntfy.sh reach you anywhere. Three channels, enable any combination.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">👁️</div>
+    <h3>Eye Break Reminders</h3>
+    <p>A calm voice says "eyes" every 20 minutes so you remember to look away from the screen. Configurable interval. Pairs with push and bell for remote sessions.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🎉</div>
+    <h3>Milestone Celebrations</h3>
+    <p>Every 10th status refresh triggers a vibe check. Every 50th is a half century. Every 100th is legendary, complete with a sound effect and seasonal emoji.</p>
   </div>
 </section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- DEEP DIVE: Voice Notifications                     -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<div class="section-divider"><hr></div>
+
+<section class="deep-dive">
+  <div class="deep-dive-text">
+    <div class="subtitle">Voice Notifications</div>
+    <h3>Know which project finished without looking.</h3>
+    <p>When Claude Code completes a task, Terminal Voice plays a unique audio clip for that project. You learn to recognize them instantly. The frontend sounds like Samantha. The API sounds like Daniel. You stop context-switching just to check if something's done.</p>
+    <ul class="green">
+      <li>60+ macOS voices available out of the box</li>
+      <li>Auto-assigns voices to discovered projects during install</li>
+      <li>Generate custom clips with a single <code style="color:#7ee787">say -v</code> command</li>
+      <li>Fallback voice for unrecognized directories</li>
+      <li>Volume control per-clip</li>
+    </ul>
+  </div>
+  <div class="deep-dive-visual">
+    <div style="color:#484f58;font-size:12px;margin-bottom:12px">~/.claude/voices/</div>
+    <div class="voice-demo-grid">
+      <div class="voice-chip"><span class="name">myproject.aiff</span><span class="accent">Samantha</span></div>
+      <div class="voice-chip"><span class="name">webapp.aiff</span><span class="accent">Daniel</span></div>
+      <div class="voice-chip"><span class="name">api-server.aiff</span><span class="accent">Karen</span></div>
+      <div class="voice-chip"><span class="name">mobile-app.aiff</span><span class="accent">Moira</span></div>
+      <div class="voice-chip"><span class="name">scripts.aiff</span><span class="accent">Fiona</span></div>
+      <div class="voice-chip"><span class="name">default.aiff</span><span class="accent">Alex</span></div>
+    </div>
+    <div style="color:#484f58;font-size:12px;margin-top:16px;text-align:center">Each project gets its own voice file. Filename = directory name.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- DEEP DIVE: Status Line                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<section class="deep-dive reverse">
+  <div class="deep-dive-text">
+    <div class="subtitle">Live Status Dashboard</div>
+    <h3>Everything you care about, two lines, zero tab-switching.</h3>
+    <p>The status line updates every few seconds with data piped directly from Claude Code. Context window filling up? It turns yellow, then red. Rate limit approaching? You'll know before you hit it, with a countdown to the reset.</p>
+    <p>Below that: your project name in rainbow, current time, uncommitted git changes, a countdown to sunrise or sunset, the moon phase, live weather, and a rotating quote to keep you inspired.</p>
+    <ul class="blue">
+      <li>Context, weekly, and session rate limits with semantic colors</li>
+      <li>Green under 50%, yellow at 50-80%, red above 80%</li>
+      <li>Reset countdowns so you know when limits clear</li>
+      <li>Audio warnings when rate limits pass 80%</li>
+      <li>Weather cached from wttr.in, refreshes every 10 minutes</li>
+      <li>Accurate moon phase calculated from lunar cycle</li>
+      <li>20 built-in quotes, plus add your own</li>
+    </ul>
+  </div>
+  <div class="deep-dive-visual">
+    <div style="color:#484f58;font-size:12px;margin-bottom:12px">Live output</div>
+    <div class="mini-term" id="miniTermStatus"></div>
+    <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px">
+      <div><span style="color:#7ee787">green</span><span style="color:#484f58"> &mdash; under 50%</span></div>
+      <div><span style="color:#e3b341">yellow</span><span style="color:#484f58"> &mdash; 50-80%</span></div>
+      <div><span style="color:#ff7b72">red</span><span style="color:#484f58"> &mdash; over 80%</span></div>
+      <div><span style="color:#484f58">rainbow &mdash; project name</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- DEEP DIVE: Remote Access                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<section class="deep-dive">
+  <div class="deep-dive-text">
+    <div class="subtitle">Remote Access</div>
+    <h3>Get notified anywhere. Even from your pocket.</h3>
+    <p>Terminal Voice was designed for the developer who runs Claude Code on a home Mac and connects remotely. Three notification channels work independently or together, so you never miss a task completion.</p>
+    <ul class="purple">
+      <li><strong style="color:#e6edf3">Audio</strong> &mdash; plays voice clips on local Mac speakers</li>
+      <li><strong style="color:#e6edf3">Bell</strong> &mdash; terminal bell character travels over SSH and tmux</li>
+      <li><strong style="color:#e6edf3">Push</strong> &mdash; sends a notification to your phone via ntfy.sh</li>
+    </ul>
+    <p>Sitting at your Mac? Audio plays. SSH'd from an iPad? Bell vibrates in Terminus. Phone in your pocket? Push notification. All three can fire simultaneously.</p>
+  </div>
+  <div class="deep-dive-visual">
+    <div style="color:#484f58;font-size:12px;margin-bottom:12px">terminal-voice.conf</div>
+    <div class="mini-term" style="font-size:13px"><span style="color:#7ee787">NOTIFY_AUDIO</span><span style="color:#484f58">=</span>1   <span style="color:#484f58"># Mac speakers</span>
+<span style="color:#7ee787">NOTIFY_BELL</span><span style="color:#484f58">=</span>1    <span style="color:#484f58"># SSH/tmux bell</span>
+<span style="color:#7ee787">NOTIFY_PUSH</span><span style="color:#484f58">=</span>1    <span style="color:#484f58"># Phone push</span>
+<span style="color:#7ee787">NOTIFY_PUSH_URL</span><span style="color:#484f58">=</span><span style="color:#a5d6ff">"https://ntfy.sh/your-topic"</span></div>
+    <div style="color:#484f58;font-size:12px;margin-top:16px;text-align:center">Enable any combination. No account needed for ntfy.sh.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- DEEP DIVE: Configurator                            -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<section class="deep-dive reverse">
+  <div class="deep-dive-text">
+    <div class="subtitle">Web Configurator</div>
+    <h3>Point, click, preview, install.</h3>
+    <p>The web configurator runs entirely in your browser. No server, no login. Pick a voice and hear it speak your project name. Toggle status line sections and watch the preview update instantly. When you're happy, it generates a single bash command you paste into your terminal.</p>
+    <ul class="orange">
+      <li>Audition voices with Web Speech API (best in Safari)</li>
+      <li>Live terminal preview updates as you change settings</li>
+      <li>Add custom quotes to the rotation</li>
+      <li>Choose between full, standard, and minimal themes</li>
+      <li>Export config as JSON or share via URL</li>
+      <li>Generates a personalized install script</li>
+    </ul>
+  </div>
+  <div class="deep-dive-visual">
+    <div style="text-align:center">
+      <div style="color:#484f58;font-size:12px;margin-bottom:16px">terminalvoice.app/configure</div>
+      <a href="/configure" style="display:inline-flex;align-items:center;gap:8px;background:#238636;border:1px solid #2ea043;border-radius:8px;padding:12px 24px;color:#fff;font-family:inherit;font-size:14px;font-weight:600;text-decoration:none;transition:background 0.15s">Open Configurator</a>
+      <div style="color:#484f58;font-size:12px;margin-top:16px">No account needed. Runs client-side only.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HOW IT WORKS                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<div class="section-divider"><hr></div>
 
 <section class="how-it-works">
   <h2>Three steps. Ten seconds.</h2>
@@ -210,24 +549,51 @@
     <div class="step">
       <div class="step-num">1</div>
       <h3>Install</h3>
-      <p>One command sets up everything — voices, status line, config, and Claude Code hooks.</p>
+      <p>One command sets up everything &mdash; voice clips, status line, config file, and Claude Code hooks. Auto-discovers your projects and assigns voices.</p>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <h3>Customize</h3>
-      <p>Fine-tune in the <a href="/configure">web configurator</a>. Pick voices, toggle sections, adjust themes, add quotes.</p>
+      <p>Fine-tune in the <a href="/configure">web configurator</a> or edit the config file directly. Pick voices, toggle sections, adjust themes, add your own quotes.</p>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <h3>Code</h3>
-      <p>Your terminal speaks to you. You know when tasks finish, where you stand on rate limits, and when to take a break.</p>
+      <p>Your terminal talks to you. You know when tasks finish, where you stand on rate limits, and when to rest your eyes. All without leaving your flow.</p>
     </div>
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- ABOUT THE CREATOR                                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+
+<div class="section-divider"><hr></div>
+
+<section class="about-creator">
+  <h2>About the Creator</h2>
+  <div class="creator-card">
+    <div class="creator-name">Chase Color</div>
+    <div class="creator-handle">@chasecolor</div>
+    <p class="creator-bio">I build tools at the intersection of code, sound, and the outdoors. Terminal Voice started because I wanted to hear my terminal, not just read it. When I'm not shipping software, I'm writing music or hiking the canyon country of southern Utah.</p>
+    <div class="creator-interests">
+      <span class="interest-tag"><span class="tag-icon">🎵</span> Music</span>
+      <span class="interest-tag"><span class="tag-icon">🥾</span> Hiking</span>
+      <span class="interest-tag"><span class="tag-icon">💻</span> Coding</span>
+    </div>
+    <div class="creator-links">
+      <a href="https://github.com/ChordColor">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CTA                                                -->
+<!-- ═══════════════════════════════════════════════════ -->
+
 <section class="cta">
   <h2>Built for Claude Code. Free forever.</h2>
-  <p>Open-source. Zero dependencies on macOS. No accounts. No tracking.</p>
+  <p>Open-source. Zero dependencies on macOS. No accounts. No tracking. No telemetry.</p>
   <div class="cta-buttons">
     <a href="/configure" class="btn-primary">Customize Yours</a>
     <a href="https://github.com/ChordColor/terminal-voice" class="btn-secondary">View on GitHub</a>
@@ -235,11 +601,11 @@
 </section>
 
 <footer>
-  Built by Chase &middot; MIT License &middot; <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
+  Built by <a href="https://github.com/ChordColor">Chase Color</a> &middot; MIT License &middot; <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
 </footer>
 
 <script>
-// Terminal preview colors (matching ANSI palette)
+// ─── Terminal preview colors (ANSI palette) ──────────
 var tc = [
   '#ff7b72','#e3b341','#7ee787','#56d4dd','#58a6ff','#d2a8ff',
   '#ffa198','#f0c74f','#aff5b4','#a5d6ff','#79c0ff','#e8b4f8'
@@ -248,15 +614,15 @@ var tc = [
 function cs(t, i) { return '<span style="color:' + tc[i % 12] + '">' + t + '</span>'; }
 function dm(t) { return '<span class="term-dim">' + t + '</span>'; }
 
-function bar(pct, label, i) {
-  var w = 12, text = ' ' + label + ' ';
-  while (text.length < w) text += ' ';
-  text = text.substring(0, w);
-  var f = Math.round(pct * w / 100);
-  if (pct > 0 && f < 1) f = 1;
-  var c = tc[i % 12];
-  return '<span style="color:#fff;background:' + c + '">' + text.substring(0, f) + '</span>' +
-         '<span style="color:' + c + ';background:#484f58">' + text.substring(f) + '</span>';
+// Semantic percentage color (green < 50, yellow 50-80, red 80+)
+function pctColor(pct) {
+  if (pct >= 80) return '#ff7b72';
+  if (pct >= 50) return '#e3b341';
+  return '#7ee787';
+}
+
+function colorPct(pct, label) {
+  return '<span style="color:' + pctColor(pct) + '">' + pct + '%</span>' + dm(' ' + label);
 }
 
 function rainbow(t) {
@@ -265,19 +631,24 @@ function rainbow(t) {
   return h;
 }
 
-// Render demo
+// Moon phase
 var moons = ['\ud83c\udf11','\ud83c\udf12','\ud83c\udf13','\ud83c\udf14','\ud83c\udf15','\ud83c\udf16','\ud83c\udf17','\ud83c\udf18'];
 var mp = ((Date.now()/1000 - 947182440) % 2551444) * 8 / 2551444 | 0;
 var d = new Date(), h = d.getHours() % 12 || 12, m = ('0'+d.getMinutes()).slice(-2);
 var sep = dm(' \u2502 ');
 
-var html = bar(42, '42% context', 0) + ' ' + bar(12, '12% week 156H', 1) + ' ' + bar(8, '8% session 284M', 2) + '\n';
-html += cs(h+':'+m, 0) + sep + cs('3\u2206', 1) + sep + cs('eyes', 2) + ' ' + cs('14M', 3) + '\n';
-html += rainbow('myproject') + sep + cs('set', 4) + ' ' + cs('2H34M', 5) + sep + moons[mp] + sep + cs('72\u00b0', 6) + sep + cs('Ship it.', 7);
+// ═══ Hero terminal demo (matches actual 2-line output) ═══
+var line1 = colorPct(17, 'ctx') + sep + colorPct(12, 'wk 156H') + sep + colorPct(53, 'ses 284M');
+var line2 = rainbow('myproject') + sep + cs(h+':'+m, 0) + sep + cs('3\u2206', 1) + sep + cs('set', 2) + ' ' + cs('2H34M', 3) + sep + moons[mp] + sep + cs('72\u00b0', 4) + sep + cs('\u21976mph', 5) + sep + cs('Ship it.', 6);
 
-document.getElementById('termDemo').innerHTML = html;
+document.getElementById('termDemo').innerHTML = line1 + '\n' + line2;
 
-// Copy install command
+// ═══ Mini terminal in status line deep dive ═══
+var mini1 = colorPct(42, 'ctx') + sep + colorPct(68, 'wk 89H') + sep + colorPct(85, 'ses 42M');
+var mini2 = rainbow('webapp') + sep + cs('2:09', 0) + sep + cs('7\u2206', 1) + sep + cs('rise', 2) + ' ' + cs('5H12M', 3) + sep + moons[mp] + sep + cs('58\u00b0', 4) + sep + cs('Code is poetry.', 5);
+document.getElementById('miniTermStatus').innerHTML = mini1 + '\n' + mini2;
+
+// ─── Copy install command ────────────────────────────
 function copyInstall(btn) {
   var cmd = 'curl -fsSL https://terminalvoice.app/install.sh | bash';
   if (navigator.clipboard && navigator.clipboard.writeText) {
