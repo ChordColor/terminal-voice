@@ -92,9 +92,11 @@
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes subtle-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.88; }
+  .term-body {
+    transition: opacity 0.4s ease;
+  }
+  .term-body.fade-out {
+    opacity: 0;
   }
 
   /* ─── Section Headings ─────────────────── */
@@ -637,11 +639,48 @@ var mp = ((Date.now()/1000 - 947182440) % 2551444) * 8 / 2551444 | 0;
 var d = new Date(), h = d.getHours() % 12 || 12, m = ('0'+d.getMinutes()).slice(-2);
 var sep = dm(' \u2502 ');
 
-// ═══ Hero terminal demo (matches actual 2-line output) ═══
-var line1 = colorPct(17, 'ctx') + sep + colorPct(12, 'wk 156H') + sep + colorPct(53, 'ses 284M');
-var line2 = rainbow('myproject') + sep + cs(h+':'+m, 0) + sep + cs('3\u2206', 1) + sep + cs('set', 2) + ' ' + cs('2H34M', 3) + sep + moons[mp] + sep + cs('72\u00b0', 4) + sep + cs('\u21976mph', 5) + sep + cs('Ship it.', 6);
+// ═══ Hero terminal demo — cycles through 4 scenes ═══
+var scenes = [
+  // Scene 1: Normal coding session (all green)
+  function() {
+    var l1 = colorPct(17, 'ctx') + sep + colorPct(12, 'wk 156H') + sep + colorPct(8, 'ses 284M');
+    var l2 = rainbow('myproject') + sep + cs(h+':'+m, 0) + sep + cs('3\u2206', 1) + sep + cs('set', 2) + ' ' + cs('2H34M', 3) + sep + moons[mp] + sep + cs('72\u00b0', 4) + sep + cs('Ship it.', 6);
+    return l1 + '\n' + l2;
+  },
+  // Scene 2: Mid-session (context climbing, session yellow)
+  function() {
+    var l1 = colorPct(42, 'ctx') + sep + colorPct(18, 'wk 140H') + sep + colorPct(61, 'ses 118M');
+    var l2 = rainbow('webapp') + sep + cs(h+':'+m, 0) + sep + cs('7\u2206', 1) + sep + cs('rise', 2) + ' ' + cs('5H12M', 3) + sep + moons[mp] + sep + cs('58\u00b0', 4) + sep + cs('Code is poetry.', 5);
+    return l1 + '\n' + l2;
+  },
+  // Scene 3: Heavy session (context yellow, session red)
+  function() {
+    var l1 = colorPct(68, 'ctx') + sep + colorPct(25, 'wk 121H') + sep + colorPct(85, 'ses 42M');
+    var l2 = rainbow('api-server') + sep + cs(h+':'+m, 0) + sep + cs('12\u2206', 1) + sep + cs('set', 2) + ' ' + cs('1H08M', 3) + sep + moons[mp] + sep + cs('65\u00b0', 4) + sep + cs('Trust the process.', 6);
+    return l1 + '\n' + l2;
+  },
+  // Scene 4: Milestone celebration (vibe check)
+  function() {
+    var emojis = ['\ud83c\udf38','\ud83c\udf37','\ud83c\udf31','\ud83e\udd8b','\ud83d\udc23','\ud83c\udf3c'];
+    var e = function() { return emojis[Math.floor(Math.random() * emojis.length)]; };
+    var l1 = e() + ' ' + colorPct(31, 'ctx') + ' ' + e() + ' ' + colorPct(15, 'wk 149H') + ' ' + e() + ' ' + colorPct(44, 'ses 201M') + ' ' + e();
+    var l2 = e() + ' ' + rainbow('scripts') + ' ' + e() + ' ' + cs(h+':'+m, 0) + ' ' + e() + ' ' + cs('VIBE CHECK', 2) + ' ' + e();
+    return l1 + '\n' + l2;
+  }
+];
 
-document.getElementById('termDemo').innerHTML = line1 + '\n' + line2;
+var sceneIdx = 0;
+var termEl = document.getElementById('termDemo');
+termEl.innerHTML = scenes[0]();
+
+setInterval(function() {
+  termEl.classList.add('fade-out');
+  setTimeout(function() {
+    sceneIdx = (sceneIdx + 1) % scenes.length;
+    termEl.innerHTML = scenes[sceneIdx]();
+    termEl.classList.remove('fade-out');
+  }, 400);
+}, 4000);
 
 // ═══ Mini terminal in status line deep dive ═══
 var mini1 = colorPct(42, 'ctx') + sep + colorPct(68, 'wk 89H') + sep + colorPct(85, 'ses 42M');
