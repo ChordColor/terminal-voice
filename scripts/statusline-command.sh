@@ -55,6 +55,7 @@ pbar() {
   local text="${2:- }"
   local width=${3:-20}
   text=$(printf "%-${width}s" "$text")
+  text="${text:0:$width}"
   local filled=$(( pct * width / 100 ))
   [ "$filled" -gt "$width" ] && filled=$width
   [ "$pct" -gt 0 ] && [ "$filled" -lt 1 ] && filled=1
@@ -302,10 +303,10 @@ div() {
 
 # ═══ LINE 1: three uniform bars (all themes) ═══
 
-bar_w=20
-ctx_text=" ${used_int}% context "
-week_text=" ${week_int}% week${week_h:+ ${week_h}H} "
-sess_text=" ${sess_int}% session${sess_m:+ ${sess_m}M} "
+bar_w=16
+ctx_text=" ${used_int}% ctx "
+week_text=" ${week_int}% wk${week_h:+ ${week_h}H} "
+sess_text=" ${sess_int}% ses${sess_m:+ ${sess_m}M} "
 
 [ "$crazy" -eq 1 ] && printf "%s " "$(re)"
 pbar "$used_int" "$ctx_text" "$bar_w"
