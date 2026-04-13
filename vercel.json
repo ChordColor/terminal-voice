@@ -1,6 +1,8 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/site/index.html" },
+    { "source": "/docs", "destination": "/site/docs.html" },
+    { "source": "/changelog", "destination": "/site/changelog.html" },
     { "source": "/configure", "destination": "/site/configure.html" },
     { "source": "/install.sh", "destination": "/scripts/install.sh" }
   ],

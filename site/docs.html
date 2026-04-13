@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Terminal Voice documentation — install, configure, and extend your voice-enabled terminal.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<title>Docs — Terminal Voice</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    line-height: 1.6;
+  }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ─── Nav ─────────────────────────────────── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px; max-width: 1060px; margin: 0 auto;
+  }
+  .logo { font-size: 16px; font-weight: 600; color: #e6edf3; }
+  .logo:hover { text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: #7d8590; font-size: 14px; }
+  .nav-links a:hover { color: #e6edf3; text-decoration: none; }
+
+  /* ─── Page header ──────────────────────────── */
+  .page-header {
+    max-width: 1060px; margin: 0 auto; padding: 60px 48px 48px;
+    border-bottom: 1px solid #21262d;
+  }
+  .page-header h1 {
+    font-size: 40px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .page-header p {
+    color: #8b949e; font-size: 17px; line-height: 1.7;
+  }
+
+  /* ─── Doc cards grid ───────────────────────── */
+  .docs-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    max-width: 1060px; margin: 0 auto; padding: 48px 48px 80px;
+  }
+  .doc-card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 28px; transition: border-color 0.2s, transform 0.2s;
+    display: block; color: inherit;
+  }
+  .doc-card:hover {
+    border-color: #484f58; transform: translateY(-2px); text-decoration: none;
+  }
+  .doc-card h3 { font-size: 16px; margin-bottom: 8px; color: #e6edf3; }
+  .doc-card p { color: #8b949e; font-size: 14px; line-height: 1.7; }
+
+  /* ─── Footer ───────────────────────────────── */
+  footer {
+    border-top: 1px solid #21262d; padding: 32px 48px;
+    max-width: 1060px; margin: 0 auto;
+    color: #484f58; font-size: 13px;
+  }
+  footer a { color: #484f58; }
+  footer a:hover { color: #8b949e; }
+
+  /* ─── Mobile ───────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .page-header { padding: 40px 24px 32px; }
+    .page-header h1 { font-size: 30px; }
+    .docs-grid { grid-template-columns: 1fr; padding: 32px 24px 60px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">🎙️ Terminal Voice</a>
+  <div class="nav-links">
+    <a href="/docs">Docs</a>
+    <a href="/changelog">Changelog</a>
+    <a href="/configure">Configurator</a>
+    <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Documentation</h1>
+  <p>Everything you need to install, configure, and extend Terminal Voice.</p>
+</div>
+
+<div class="docs-grid">
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/getting-started.md">
+    <h3>Getting Started</h3>
+    <p>Install Terminal Voice and get your first voice notification in under a minute.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/configuration.md">
+    <h3>Configuration</h3>
+    <p>Edit terminal-voice.conf to customize every aspect of the tool.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/voice-notifications.md">
+    <h3>Voice Notifications</h3>
+    <p>Per-project voices, custom clips, fallback settings, and the voice gallery.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/status-line.md">
+    <h3>Status Line</h3>
+    <p>Themes, progress indicators, weather, moon phase, milestones, and audio cues.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/remote-access.md">
+    <h3>Remote Access</h3>
+    <p>Bell, push notifications, and the iPad + tmux workflow.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/hooks.md">
+    <h3>Claude Code Hooks</h3>
+    <p>How Terminal Voice integrates with Claude Code's status line and stop hooks.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/web-configurator.md">
+    <h3>Web Configurator</h3>
+    <p>The browser-based tool for previewing and generating your config.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/config-reference.md">
+    <h3>Config Reference</h3>
+    <p>Complete reference for every key in terminal-voice.conf.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/architecture.md">
+    <h3>Architecture</h3>
+    <p>How the pieces fit together: data flow, file layout, and caching.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/troubleshooting.md">
+    <h3>Troubleshooting</h3>
+    <p>Common issues and how to fix them.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/faq.md">
+    <h3>FAQ</h3>
+    <p>Frequently asked questions about Terminal Voice.</p>
+  </a>
+
+  <a class="doc-card" href="https://github.com/ChordColor/terminal-voice/blob/main/docs/contributing.md">
+    <h3>Contributing</h3>
+    <p>How to contribute to Terminal Voice.</p>
+  </a>
+
+</div>
+
+<footer>
+  Built by <a href="https://github.com/ChordColor">Chase Color</a> · MIT License · <a href="https://github.com/ChordColor/terminal-voice">GitHub</a>
+</footer>
+
+</body>
+</html>
